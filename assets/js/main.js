@@ -243,6 +243,53 @@
   });
 })();
 
+/* project cards: his own recordings, played only when the visitor presses */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll(".shot--clip"));
+  cards.forEach(function (card) {
+    var vid = card.querySelector(".shot-mp4");
+    var play = card.querySelector(".shot-play");
+    var count = card.querySelector(".shot-count");
+    var len = card.getAttribute("data-len") || "";
+    var fmt = function (t) {
+      if (!t || !isFinite(t)) return "0:00";
+      t = Math.max(0, Math.round(t));
+      return "0:" + (t < 10 ? "0" : "") + t;
+    };
+    var idle = function () { if (count) count.textContent = len; };
+    var setPlay = function (on) {
+      if (play) {
+        play.setAttribute("aria-pressed", on ? "true" : "false");
+        var ico = play.querySelector(".shot-play-ico");
+        if (ico) ico.textContent = on ? "\u275A\u275A" : "\u25B6";
+        play.setAttribute("aria-label", on ? "Pause the clip" : "Play the clip");
+      }
+      if (vid) vid.classList.toggle("is-on", on);
+    };
+    idle();
+    if (!vid || !play) return;
+    play.addEventListener("click", function () {
+      if (vid.paused) {
+        var pr = vid.play();
+        if (pr && pr.catch) pr.catch(function () { setPlay(false); });
+        setPlay(true);
+      } else {
+        vid.pause();
+        setPlay(false);
+      }
+    });
+    vid.addEventListener("timeupdate", function () {
+      if (count) count.textContent = fmt(vid.currentTime) + " / " + fmt(vid.duration);
+    });
+    vid.addEventListener("ended", function () {
+      setPlay(false);
+      try { vid.currentTime = 0; } catch (e) {}
+      idle();
+    });
+    vid.addEventListener("pause", function () { setPlay(false); });
+  });
+})();
+
 /* the hero gear drifts a little slower than the page */
 (function () {
   var gear = document.querySelector(".hero-gear");
