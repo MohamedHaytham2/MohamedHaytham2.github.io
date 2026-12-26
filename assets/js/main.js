@@ -193,43 +193,23 @@
   window.addEventListener("resize", onScroll);
 })();
 
-/* project cards: play each recording while it is near the screen, and keep it playing */
+/* project cards: stills that only change when the visitor presses Next */
 (function () {
-  var vids = [].slice.call(document.querySelectorAll(".shot-vid"));
-  if (!vids.length) return;
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); }); return; }
-
-  var start = function (v) {
-    v.muted = true;
-    if (v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (e) {} }
-    var tries = 0;
-    var go = function () {
-      if (!v.paused) return;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () { if (tries++ < 6) setTimeout(go, 400); });
+  var cards = [].slice.call(document.querySelectorAll(".shot--still"));
+  cards.forEach(function (card) {
+    var strip = card.querySelector(".shot-strip");
+    var btn = card.querySelector(".shot-next");
+    var dots = [].slice.call(card.querySelectorAll(".shot-dots i"));
+    var steps = parseInt(card.getAttribute("data-steps") || "4", 10) || 4;
+    /* start on a shot from inside the site, never on the landing hero */
+    var i = Math.min(1, steps - 1);
+    var show = function (n) {
+      i = (n + steps) % steps;
+      if (strip) strip.style.transform = "translateY(-" + (i * (100 / steps)) + "%)";
+      dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
     };
-    go();
-    v.addEventListener("canplay", go, { once: true });
-  };
-
-  if (!("IntersectionObserver" in window)) { vids.forEach(start); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { start(e.target); } else { e.target.pause(); }
-    });
-  }, { threshold: 0.2, rootMargin: "250px 0px" });
-  vids.forEach(function (v) { io.observe(v); });
-
-  /* some browsers hold autoplay until the first touch: resume whatever is on screen then */
-  var nudge = function () {
-    vids.forEach(function (v) {
-      var r = v.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) start(v);
-    });
-  };
-  ["pointerdown", "touchstart", "scroll"].forEach(function (ev) {
-    window.addEventListener(ev, nudge, { passive: true, once: ev !== "scroll" });
+    if (btn) btn.addEventListener("click", function () { show(i + 1); });
+    show(i);
   });
 })();
 
