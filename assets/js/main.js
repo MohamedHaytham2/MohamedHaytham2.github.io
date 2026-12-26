@@ -60,21 +60,21 @@
     });
   };
 
-  if ("IntersectionObserver" in window && sections.length) {
-    var visible = new Map();
-    var sectionObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
-      var best = null;
-      var bestRatio = 0;
-      visible.forEach(function (ratio, id) {
-        if (ratio > bestRatio) { bestRatio = ratio; best = id; }
-      });
-      if (best) setActive(best);
-    }, { rootMargin: "-40% 0px -45% 0px", threshold: [0, 0.2, 0.5, 1] });
-    sections.forEach(function (s) { sectionObserver.observe(s); });
-  }
+  var currentId = null;
+  var syncActive = function () {
+    var probe = window.innerHeight * 0.35;
+    var found = sections[0];
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= probe) found = s;
+    });
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
+      found = sections[sections.length - 1];
+    }
+    if (found && found.id !== currentId) {
+      currentId = found.id;
+      setActive(currentId);
+    }
+  };
 
   /* scroll progress */
   var fill = document.getElementById("progressFill");
@@ -85,6 +85,7 @@
     var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     if (fill) fill.style.width = (ratio * 100).toFixed(2) + "%";
     if (topbar) topbar.classList.toggle("is-stuck", window.scrollY > 8);
+    syncActive();
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
