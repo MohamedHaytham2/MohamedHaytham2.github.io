@@ -162,7 +162,7 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
 .shot-dots{display:flex;align-items:center;gap:.32rem}
 .shot-dots i{width:6px;height:6px;border-radius:50%;background:rgba(242,240,228,.4);transition:width .3s ease,background .3s ease}
 .shot-dots i.is-on{width:18px;border-radius:3px;background:var(--cream)}
-.shot-count{margin-left:.1rem;color:rgba(242,240,228,.72);font-size:.74rem;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.shot-count{margin-left:.1rem;padding:.34rem .62rem;border-radius:999px;background:rgba(16,16,16,.74);color:rgba(242,240,228,.9);font-size:.74rem;letter-spacing:.08em;font-variant-numeric:tabular-nums;line-height:1}
 .shot-next{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem 1.05rem;border-radius:999px;border:1px solid rgba(242,240,228,.3);background:rgba(16,16,16,.72);color:var(--cream);font:inherit;font-size:.8rem;letter-spacing:.03em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .shot-next:hover,.shot-next:focus-visible{background:var(--verm);border-color:var(--verm);color:#fff}
 .shot-next:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
