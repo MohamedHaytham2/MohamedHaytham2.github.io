@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mohamed Haytham — Front-End Developer</title>
+<meta name="description" content="Mohamed Haytham — Computer Science and Engineering student at New Mansoura University and front-end developer building responsive interfaces with React.js, Vite and Tailwind CSS." />
+<meta name="theme-color" content="#05070d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mohamed Haytham — Front-End Developer" />
+<meta property="og:description" content="Computer Science and Engineering student and front-end developer. React.js, JavaScript, Vite, Tailwind CSS." />
+<meta property="og:url" content="https://mohamedhaytham2.github.io/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="is-loading">
+
+<a class="skip" href="#work">Skip to content</a>
+
+<!-- intro curtain -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+      <circle class="ring-bg" cx="60" cy="60" r="52" />
+      <circle class="ring-fg" cx="60" cy="60" r="52" />
+    </svg>
+    <span class="intro-initials">MH</span>
+  </div>
+  <div class="intro-bar"><i></i></div>
+  <p class="intro-label">Portfolio · 2026</p>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+
+<header class="site-head" id="head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#home" aria-label="Mohamed Haytham, home">
+      <span class="brand-mark">MH</span>
+      <span class="brand-name">Mohamed Haytham</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-gh" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="grid-lines"></div>
+      <div class="wave wave-back"></div>
+      <div class="wave wave-front"></div>
+      <div class="scanline"></div>
+    </div>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow reveal"><span class="pulse"></span> Open to front-end work and internships</p>
+      <h1 class="hero-title">
+        <span class="line l1 reveal">MOHAMED</span>
+        <span class="line l2 reveal">HAYTHAM</span>
+      </h1>
+      <p class="role reveal" aria-live="polite">
+        <span class="mono prompt">&gt;</span>
+        <span class="role-text" id="roleText">Front-End Developer</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="lede reveal">
+        Computer Science and Engineering student at New Mansoura University, building clean,
+        responsive interfaces with React.js, Vite and Tailwind CSS.
+      </p>
+      <div class="cta reveal">
+        <a class="btn btn-primary" href="#work">View my work</a>
+        <a class="btn btn-ghost" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="mailto:mohamed.haitham2077@gmail.com">Email me</a>
+      </div>
+      <ul class="hero-meta reveal">
+        <li>Egypt</li>
+        <li>New Mansoura University</li>
+        <li>React.js · Vite · Tailwind</li>
+      </ul>
+    </div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+      <span class="mono">scroll</span>
+      <i aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>React.js</span><span>·</span><span>JavaScript</span><span>·</span><span>Tailwind CSS</span><span>·</span><span>Vite</span><span>·</span><span>HTML5</span><span>·</span><span>CSS3</span><span>·</span><span>Node.js</span><span>·</span><span>Git</span><span>·</span><span>Figma</span><span>·</span>
+      <span>React.js</span><span>·</span><span>JavaScript</span><span>·</span><span>Tailwind CSS</span><span>·</span><span>Vite</span><span>·</span><span>HTML5</span><span>·</span><span>CSS3</span><span>·</span><span>Node.js</span><span>·</span><span>Git</span><span>·</span><span>Figma</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num mono">01</span> About</p>
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="h2 reveal">I build interfaces that feel light, load fast and work on every screen.</h2>
+          <p class="reveal">
+            I'm a Computer Science and Engineering student at New Mansoura University in Egypt, and a
+            front-end developer. I build responsive interfaces with React.js, JavaScript, Vite and
+            Tailwind CSS, and I care about clean UI and UX at every screen size.
+          </p>
+          <p class="reveal">
+            I'm working my way toward full-stack, starting with Node.js. Every project below has a live
+            demo, so you can open it and try it yourself rather than taking my word for it.
+          </p>
+          <dl class="facts reveal">
+            <div><dt>Studying</dt><dd>Computer Science and Engineering, New Mansoura University</dd></div>
+            <div><dt>Focus</dt><dd>React.js · Vite · Tailwind CSS · responsive design</dd></div>
+            <div><dt>Learning</dt><dd>Node.js, on the way to full-stack</dd></div>
+            <div><dt>Based in</dt><dd>Egypt</dd></div>
+          </dl>
+        </div>
+        <figure class="about-card reveal">
+          <img src="assets/avatar.webp" width="480" height="480" alt="Mohamed Haytham's avatar" loading="lazy" />
+          <figcaption>
+            <span class="mono">Mohamed Haytham</span>
+            <span class="mono dim">Front-End Developer</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section work" id="work">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num mono">02</span> Selected work</p>
+      <h2 class="h2 reveal">Four projects, all of them live.</h2>
+
+      <article class="project reveal">
+        <a class="shot" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener" aria-label="Open CareMate live">
+          <img src="assets/shots/caremate.webp" width="1400" height="800" alt="CareMate app screenshot" loading="lazy" />
+        </a>
+        <div class="p-body">
+          <p class="p-index mono">01 / Health</p>
+          <h3>CareMate</h3>
+          <p class="p-desc">
+            A health app for medications, appointments, blood pressure and sugar readings, plus an SOS
+            button. Bilingual with a right-to-left layout, spoken replies through the Web Speech API and
+            an assistant behind a small Node server. Data stays in the browser, it installs as an app,
+            and it ships with a Dockerfile.
+          </p>
+          <ul class="tags">
+            <li>React.js</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>PWA</li>
+          </ul>
+          <div class="p-links">
+            <a class="link-arrow" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow dim" href="https://github.com/MohamedHaytham2/caremate" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <a class="shot" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener" aria-label="Open the radar presentation live">
+          <img src="assets/shots/radar-build.webp" width="1000" height="563" alt="The ultrasonic radar build: Arduino, servo and distance sensor on a breadboard" loading="lazy" />
+        </a>
+        <div class="p-body">
+          <p class="p-index mono">02 / Hardware</p>
+          <h3>Ultrasonic Radar</h3>
+          <p class="p-desc">
+            An interactive slide deck for an Arduino and Processing radar project: animated slides, the
+            wiring diagram, and photos of the build from every angle. Built as plain HTML, CSS and
+            JavaScript and served from GitHub Pages.
+          </p>
+          <ul class="tags">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Arduino</li><li>Processing</li>
+          </ul>
+          <div class="p-links">
+            <a class="link-arrow" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow dim" href="https://github.com/MohamedHaytham2/radar-presentation" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener" aria-label="Open the profile page live">
+          <img src="assets/shots/profile-page.webp" width="1400" height="800" alt="Personal profile page screenshot" loading="lazy" />
+        </a>
+        <div class="p-body">
+          <p class="p-index mono">03 / Field training</p>
+          <h3>Profile Page</h3>
+          <p class="p-desc">
+            Field-training task one: a one-page personal profile with a nav bar, a hero, an about section
+            with a photo, interest cards that lift on hover, and a light and dark theme toggle.
+          </p>
+          <ul class="tags">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Theme toggle</li>
+          </ul>
+          <div class="p-links">
+            <a class="link-arrow" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow dim" href="https://github.com/MohamedHaytham2/FT-WEB-101-Task1-225112465" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465-/" target="_blank" rel="noopener" aria-label="Open the second profile page live">
+          <img src="assets/shots/profile-page-v2.webp" width="1400" height="800" alt="Second profile page screenshot" loading="lazy" />
+        </a>
+        <div class="p-body">
+          <p class="p-index mono">04 / Field training</p>
+          <h3>Profile Page, take two</h3>
+          <p class="p-desc">
+            The same field-training task built again from scratch in plainer HTML: sections for studies,
+            skills and hobbies, a contact form and a dark-mode toggle.
+          </p>
+          <ul class="tags">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Forms</li>
+          </ul>
+          <div class="p-links">
+            <a class="link-arrow" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465-/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow dim" href="https://github.com/MohamedHaytham2/FT-WEB-101-Task1-225112465-" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num mono">03</span> Skills</p>
+      <h2 class="h2 reveal">What I build with.</h2>
+      <div class="skill-grid">
+        <div class="skill-col reveal">
+          <h3 class="mono">Front-end</h3>
+          <ul class="chips">
+            <li>React.js</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li>
+            <li>Vite</li><li>Responsive Web Design</li><li>UI/UX Design</li><li>Web Application Development</li><li>Progressive Web Apps</li>
+          </ul>
+        </div>
+        <div class="skill-col reveal">
+          <h3 class="mono">Back-end &amp; tools</h3>
+          <ul class="chips">
+            <li>Node.js (basics)</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>Figma</li>
+            <li>Docker</li><li>TypeScript</li><li>Bootstrap</li><li>Angular (learning)</li><li>C# / .NET</li>
+          </ul>
+        </div>
+        <div class="skill-col reveal">
+          <h3 class="mono">Soft skills</h3>
+          <ul class="chips chips-soft">
+            <li>Problem Solving</li><li>Fast Learner</li><li>Creative Thinking</li><li>Teamwork</li>
+            <li>Time Management</li><li>Self-Motivated</li><li>Attention to Detail</li><li>Adaptability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="num mono">04</span> Contact</p>
+      <h2 class="h2 big reveal">Let's build something together.</h2>
+      <p class="contact-lede reveal">
+        I'm open to front-end work, internships and collaborations. The fastest way to reach me is email.
+      </p>
+      <a class="mail reveal" href="mailto:mohamed.haitham2077@gmail.com">mohamed.haitham2077@gmail.com <span aria-hidden="true">↗</span></a>
+      <ul class="social reveal">
+        <li><a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener">Facebook <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span class="mono dim">© <span id="year">2026</span> Mohamed Haytham</span>
+    <span class="mono dim">Built with HTML, CSS and JavaScript</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
