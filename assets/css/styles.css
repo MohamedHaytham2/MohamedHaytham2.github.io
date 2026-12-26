@@ -314,7 +314,7 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
 /* hero gear backdrop: the two laptops, back to back, with their names under each */
 .hero-gear{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .hero-gear .gear-set{position:absolute;bottom:8.6%;margin:0;display:flex;flex-direction:column;align-items:center}
-.hero-gear .gear{display:block;width:100%;height:auto;opacity:.2;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+.hero-gear .gear{display:block;width:100%;height:auto;opacity:.38;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
 .hero-gear .gear-cap{margin-top:.55rem;font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;line-height:1;color:rgba(189,166,150,.72);white-space:nowrap}
 .hero-gear .gear-hp{left:-3%;width:min(34vw,470px)}
 .hero-gear .gear-asus{left:33%;width:min(31vw,430px)}
@@ -323,11 +323,11 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
   .hero-gear .gear-set{bottom:11%}
   .hero-gear .gear-hp{width:min(40vw,360px);left:-7%}
   .hero-gear .gear-asus{width:min(34vw,300px);left:35%}
-  .hero-gear .gear{opacity:.18}
+  .hero-gear .gear{opacity:.34}
 }
 @media (max-width:760px){
   .hero-gear .gear-set{bottom:15%}
   .hero-gear .gear-hp{width:104vw;left:-6%}
-  .hero-gear .gear{opacity:.16}
+  .hero-gear .gear{opacity:.30}
   .hero-gear .gear-asus,.hero-gear .gear-cap{display:none}
 }
