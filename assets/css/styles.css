@@ -214,6 +214,7 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
 .chips li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.55rem;padding:.9rem .45rem .75rem;font-size:.74rem;font-weight:600;line-height:1.25;text-align:center;color:rgba(242,240,228,.88);border:1px solid var(--line);border-radius:14px;background:rgba(242,240,228,.02);transition:border-color .2s ease,background .2s ease,transform .2s ease}
 .chips li:hover{border-color:rgba(242,240,228,.28);background:rgba(242,240,228,.05)}
 .chips img{display:block;width:26px;height:26px;object-fit:contain;flex:0 0 auto}
+.chips img.chip-wide{width:40px}
 .srow .tags li{font-size:.7rem}
 
 /* ---------- closing ---------- */
@@ -259,6 +260,7 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
   .chips{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:.45rem}
   .chips li{font-size:.68rem;padding:.7rem .3rem .6rem;border-radius:12px}
   .chips img{width:22px;height:22px}
+  .chips img.chip-wide{width:34px}
   .crows{grid-template-columns:minmax(0,1fr)}
   .crows li:nth-last-child(2) .crow{border-bottom:0}
 }
