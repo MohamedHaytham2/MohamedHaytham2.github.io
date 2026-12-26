@@ -150,7 +150,19 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
 .proj{display:block;position:relative;padding-top:clamp(.4rem,1vh,.8rem);border-top:1px solid rgba(242,240,228,.12)}
 .shot{display:block;position:relative;border-radius:18px;overflow:hidden;background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
 .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
-.shot-vid{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--ink-2)}
+.shot-link{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--ink-2)}
+.shot-strip{width:100%;height:auto;display:block;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.shot-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.75rem .85rem;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.shot-dots{display:flex;align-items:center;gap:.32rem}
+.shot-dots i{width:6px;height:6px;border-radius:50%;background:rgba(242,240,228,.4);transition:width .3s ease,background .3s ease}
+.shot-dots i.is-on{width:18px;border-radius:3px;background:var(--cream)}
+.shot-next{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem 1.05rem;border-radius:999px;border:1px solid rgba(242,240,228,.3);background:rgba(16,16,16,.72);color:var(--cream);font:inherit;font-size:.8rem;letter-spacing:.03em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.shot-next:hover,.shot-next:focus-visible{background:var(--verm);border-color:var(--verm);color:#fff}
+.shot-next:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+@media (max-width:520px){
+  .shot-ui{padding:.6rem .65rem}
+  .shot-next{min-height:46px;padding:.5rem .95rem;font-size:.78rem}
+}
 .proj-meta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(1.1rem,2.2vh,1.6rem);align-items:start}
 .proj--dark{border-top:0;background:var(--ink);border-radius:26px;padding:clamp(1.1rem,2.2vw,1.9rem);box-shadow:inset 0 0 0 1px rgba(242,240,228,.14)}
 .proj--dark .proj-head h3{color:var(--cream)}
