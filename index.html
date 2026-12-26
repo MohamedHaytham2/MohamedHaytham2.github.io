@@ -14,9 +14,39 @@
 <link rel="manifest" href="site.webmanifest" />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=20" />
+<link rel="stylesheet" href="assets/css/styles.css?v=21" />
 </head>
 <body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <span class="ring ring-in" aria-hidden="true"></span>
+    <span class="ring ring-out" aria-hidden="true"></span>
+    <span class="intro-mono">MH<i aria-hidden="true">.</i></span>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("intro");
+  if(!el) return;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seen=false;
+  try{seen=window.sessionStorage.getItem("mhIntro")==="1";}catch(e){}
+  if(reduce||seen){el.parentNode.removeChild(el);return;}
+  document.body.classList.add("intro-on");
+  var done=false;
+  var finish=function(){
+    if(done) return; done=true;
+    el.classList.add("is-out");
+    document.body.classList.remove("intro-on");
+    document.body.classList.add("loaded");
+    try{window.sessionStorage.setItem("mhIntro","1");}catch(e){}
+    window.setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },700);
+  };
+  window.setTimeout(finish,950);
+  window.setTimeout(function(){ if(!done) finish(); },1500);
+})();
+</script>
 
 <a class="skip" href="#about">Skip to content</a>
 <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
