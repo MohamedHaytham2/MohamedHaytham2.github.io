@@ -14,7 +14,16 @@
 <link rel="manifest" href="site.webmanifest" />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=23" />
+<link rel="stylesheet" href="assets/css/styles.css?v=24" />
+<script>
+(function(){
+  try{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var d=document.documentElement;
+    d.classList.add("intro-on"); d.classList.add("intro-lock");
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -28,20 +37,19 @@
 <script>
 (function(){
   var el=document.getElementById("intro");
+  var on=document.documentElement.classList.contains("intro-on");
   if(!el) return;
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var seen=false;
-  try{seen=window.sessionStorage.getItem("mhIntro")==="1";}catch(e){}
-  if(reduce||seen){el.parentNode.removeChild(el);return;}
-  document.body.classList.add("intro-on");
+  if(!on){ el.parentNode.removeChild(el); return; }
   var done=false;
   var finish=function(){
     if(done) return; done=true;
     el.classList.add("is-out");
-    document.body.classList.remove("intro-on");
+    document.documentElement.classList.remove("intro-lock");
     document.body.classList.add("loaded");
-    try{window.sessionStorage.setItem("mhIntro","1");}catch(e){}
-    window.setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },700);
+    window.setTimeout(function(){
+      if(el.parentNode) el.parentNode.removeChild(el);
+      document.documentElement.classList.remove("intro-on");
+    },700);
   };
   window.setTimeout(finish,2200);
   window.setTimeout(function(){ if(!done) finish(); },3200);
@@ -88,7 +96,9 @@
       </div>
       <div class="hero-side">
         <div class="portrait" role="img" aria-label="Portrait of Mohamed Haytham">
-          <span class="hero-ring" aria-hidden="true"></span>
+          <svg class="arch-line" viewBox="0 0 420 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M26 548 H394 A14 14 0 0 0 408 534 V210 A198 198 0 0 0 12 210 V534 A14 14 0 0 0 26 548 Z" vector-effect="non-scaling-stroke" />
+          </svg>
           <span class="mono">MH<i aria-hidden="true">.</i></span>
         </div>
       </div>
