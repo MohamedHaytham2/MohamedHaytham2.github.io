@@ -478,3 +478,41 @@ body{
 
 /* the outer dashed ring follows the palette instead of the old amber */
 .ring{background:repeating-conic-gradient(from 0deg,rgba(59,130,246,.5) 0deg 3deg,rgba(59,130,246,0) 3deg 8.6deg)}
+
+/* ================= THEME GRAPHITE & LIME ================= */
+:root{
+  --bg:#0f1113; --bg-2:#0f1113; --card:#171a1d;
+  --line:#2a2f34; --line-soft:#202428;
+  --text:#f2f4f2; --muted:#9aa3a0;
+  --hot:#c8f04a; --hot-soft:#7ee787; --ink:#0d1005;
+}
+body{
+  background:
+    radial-gradient(circle at 82% -8%, #1b2410 0, rgba(200,240,74,0) 34rem),
+    radial-gradient(circle at 6% 12%, #141a13 0, rgba(200,240,74,0) 26rem),
+    var(--bg);
+  color-scheme:dark;
+}
+.mono-circle{border-color:rgba(200,240,74,.4);background:radial-gradient(circle at 50% 30%,#1a2118,#0c0f0c 70%);
+  box-shadow:0 0 90px -10px rgba(200,240,74,.28),inset 0 0 60px rgba(200,240,74,.06)}
+.initials{text-shadow:0 0 40px rgba(200,240,74,.3)}
+.ring-2{background:repeating-conic-gradient(from 0deg,rgba(200,240,74,.42) 0deg 2.2deg,rgba(200,240,74,0) 2.2deg 7.4deg)}
+.ring{background:repeating-conic-gradient(from 0deg,rgba(200,240,74,.5) 0deg 3deg,rgba(200,240,74,0) 3deg 8.6deg)}
+.chip{background:rgba(23,26,29,.94);box-shadow:0 10px 24px -18px #000}
+.chip-b{color:var(--hot);border-color:rgba(200,240,74,.45)}
+.hero-glow{background:radial-gradient(circle,rgba(200,240,74,.13),rgba(200,240,74,0) 62%)}
+.proj .shot{background:#12161a}
+.foot{background:linear-gradient(180deg,rgba(200,240,74,.05),rgba(200,240,74,0) 40%)}
+.ico{border-color:rgba(200,240,74,.3);background:rgba(200,240,74,.08)}
+.svc .num{color:rgba(200,240,74,.45)}
+.btn-fill{box-shadow:0 10px 30px -14px rgba(200,240,74,.55)}
+.card:hover{border-color:rgba(200,240,74,.5);box-shadow:0 22px 44px -30px rgba(200,240,74,.5)}
+.socials a:hover,.fs-btn:hover{background:rgba(200,240,74,.09)}
+.tiles li:hover{border-color:rgba(200,240,74,.5)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 46%),var(--card)}
+.facts{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 46%),var(--card)}
+.edu{background:linear-gradient(180deg,rgba(200,240,74,.07),rgba(255,255,255,0) 60%),var(--card)}
+.sl-nav{background:rgba(8,10,12,.7);color:#f2f4f2;border-color:rgba(255,255,255,.18)}
+.topbar{background:rgba(15,17,19,.8)}
+@media (max-width:760px){.nav{background:#12161a}}
+.hero-gear .gear{filter:grayscale(1) contrast(1.05) brightness(1.05);opacity:.36;mix-blend-mode:normal}
