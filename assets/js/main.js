@@ -118,6 +118,65 @@
     });
   });
 
+  /* fullscreen */
+  var fsBtn = document.getElementById("fsToggle");
+  var fsRoot = document.documentElement;
+  var fsSupported = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
+  var fsElement = function () {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  };
+  var syncFs = function () {
+    var on = !!fsElement();
+    document.body.classList.toggle("is-fullscreen", on);
+    if (!fsBtn) return;
+    fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    fsBtn.setAttribute("aria-label", on ? "Exit fullscreen" : "Enter fullscreen");
+    fsBtn.setAttribute("title", on ? "Exit fullscreen" : "Fullscreen");
+  };
+  var goFs = function () {
+    if (!fsSupported || fsElement()) return;
+    try {
+      var req = fsRoot.requestFullscreen ? fsRoot.requestFullscreen({ navigationUI: "hide" }) : fsRoot.webkitRequestFullscreen();
+      if (req && req.catch) req.catch(function () {});
+    } catch (err) {}
+  };
+  var exitFs = function () {
+    try {
+      var out = document.exitFullscreen ? document.exitFullscreen() : (document.webkitExitFullscreen && document.webkitExitFullscreen());
+      if (out && out.catch) out.catch(function () {});
+    } catch (err) {}
+  };
+  if (fsBtn) {
+    if (!fsSupported) {
+      fsBtn.hidden = true;
+    } else {
+      fsBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (fsElement()) exitFs(); else goFs();
+      });
+    }
+  }
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+  syncFs();
+
+  /* first tap anywhere opens it full screen, once per session */
+  if (fsSupported) {
+    var fsAsked = false;
+    try { fsAsked = window.sessionStorage.getItem("fsAsked") === "1"; } catch (err) {}
+    if (!fsAsked) {
+      var askFs = function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest("#fsToggle")) return;
+        document.removeEventListener("pointerdown", askFs, true);
+        try { window.sessionStorage.setItem("fsAsked", "1"); } catch (err) {}
+        goFs();
+      };
+      document.addEventListener("pointerdown", askFs, true);
+    }
+  }
+
   /* scroll progress */
   var fill = document.getElementById("progressFill");
   var topbar = document.getElementById("topbar");
