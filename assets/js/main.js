@@ -201,9 +201,11 @@
     var btn = card.querySelector(".shot-next");
     var dots = [].slice.call(card.querySelectorAll(".shot-dots i"));
     var count = card.querySelector(".shot-count");
+    var btnPrev = card.querySelector(".shot-prev");
     var steps = parseInt(card.getAttribute("data-steps") || "4", 10) || 4;
-    /* start on a shot from inside the site, never on the landing hero */
-    var i = Math.min(1, steps - 1);
+    /* start on a shot from inside the site, never on the landing hero, unless the card names its own start */
+    var i = parseInt(card.getAttribute("data-start"), 10);
+    if (isNaN(i) || i < 0 || i >= steps) i = Math.min(1, steps - 1);
     var show = function (n) {
       i = (n + steps) % steps;
       if (strip) strip.style.transform = "translateY(-" + (i * (100 / steps)) + "%)";
@@ -239,6 +241,7 @@
       vid.addEventListener("pause", function () { setPlay(false); });
     }
     if (btn) btn.addEventListener("click", function () { stopVid(); show(i + 1); });
+    if (btnPrev) btnPrev.addEventListener("click", function () { stopVid(); show(i - 1); });
     show(i);
   });
 })();
