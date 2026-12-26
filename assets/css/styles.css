@@ -206,6 +206,10 @@ body.menu-open .burger span:nth-child(2){transform:translateX(-50%) translateY(-
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
+/* tidy skill rows on wide screens */
+@media (min-width:1021px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:681px) and (max-width:1020px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* responsive */
 @media (max-width:1020px){
   .hero-in{grid-template-columns:1fr;gap:2.5rem}
