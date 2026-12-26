@@ -21,7 +21,13 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=9" />
+<link rel="stylesheet" href="assets/css/styles.css?v=10" />
+<style>
+  /* Safety net for the hero photos: if the stylesheet is stale or fails to load,
+     these caps keep the laptops from rendering at their full natural size. */
+  .hero-gear .gear{max-width:100%;height:auto}
+  @media (min-width:761px){.hero-gear .gear{max-width:470px}}
+</style>
 <style>
   /* preview-only: same pills as the approved page, smoother */
   .btn{
@@ -490,6 +496,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
