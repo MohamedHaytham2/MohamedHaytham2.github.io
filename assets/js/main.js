@@ -200,6 +200,7 @@
     var strip = card.querySelector(".shot-strip");
     var btn = card.querySelector(".shot-next");
     var dots = [].slice.call(card.querySelectorAll(".shot-dots i"));
+    var count = card.querySelector(".shot-count");
     var steps = parseInt(card.getAttribute("data-steps") || "4", 10) || 4;
     /* start on a shot from inside the site, never on the landing hero */
     var i = Math.min(1, steps - 1);
@@ -207,6 +208,7 @@
       i = (n + steps) % steps;
       if (strip) strip.style.transform = "translateY(-" + (i * (100 / steps)) + "%)";
       dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
+      if (count) count.textContent = (i + 1) + " / " + steps;
     };
     if (btn) btn.addEventListener("click", function () { show(i + 1); });
     show(i);
