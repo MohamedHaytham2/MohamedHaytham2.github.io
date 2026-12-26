@@ -192,3 +192,43 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
 })();
+
+/* project cards: play each recording only while it is on screen */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll(".shot-vid"));
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else { v.pause(); }
+    });
+  }, { threshold: 0.35 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+
+/* the hero gear drifts a little slower than the page */
+(function () {
+  var gear = document.querySelector(".hero-gear");
+  if (!gear || reduce) return;
+  if (window.matchMedia("(max-width: 760px)").matches) return;
+  var queued = false;
+  var move = function () {
+    queued = false;
+    var y = window.scrollY;
+    if (y > 900) return;
+    gear.style.transform = "translate3d(0," + (y * 0.09).toFixed(2) + "px,0)";
+  };
+  window.addEventListener("scroll", function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(move);
+  }, { passive: true });
+  move();
+})();
