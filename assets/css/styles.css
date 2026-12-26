@@ -213,7 +213,7 @@ body.ring-grow .cursor-ring{width:58px;height:58px;margin:-29px 0 0 -29px;border
   border-top:1px solid rgba(242,193,78,.10);border-bottom:1px solid rgba(242,193,78,.10);
   filter:blur(2px);z-index:-1;
 }
-.sec-head h2{font-size:clamp(28px,4.4vw,58px);color:var(--gold);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 0 50px rgba(242,193,78,.25);}
+.sec-head h2{font-size:clamp(24px,4.4vw,58px);overflow-wrap:break-word;color:var(--gold);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 0 50px rgba(242,193,78,.25);}
 .sec-sub{margin-top:16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);}
 #contact .sec-sub{max-width:640px;margin-inline:auto;letter-spacing:.04em;text-transform:none;font-family:var(--display);font-size:14px;line-height:1.9;color:var(--ink-soft);}
 
