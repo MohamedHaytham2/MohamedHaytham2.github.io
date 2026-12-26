@@ -160,6 +160,7 @@ body.menu-open .burger span:nth-child(2){transform:translateX(-50%) translateY(-
 
 .proj{overflow:hidden;padding:0;display:flex;flex-direction:column}
 .proj .shot{display:block;overflow:hidden;border-bottom:1px solid var(--line-soft);background:#170d08}
+.proj .shot-pair{display:grid;gap:2px;background:#0d0703}
 .proj .shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;transition:transform .6s var(--ease),filter .4s}
 .proj:hover .shot img{transform:scale(1.045)}
 .proj-body{padding:1.3rem 1.4rem 1.4rem;display:flex;flex-direction:column;flex:1}
