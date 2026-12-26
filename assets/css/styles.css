@@ -247,7 +247,7 @@ body.ring-grow .cursor-ring{width:58px;height:58px;margin:-29px 0 0 -29px;border
 .proj{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;}
 .proj:hover{transform:translateY(-6px);border-color:rgba(242,193,78,.4);box-shadow:0 26px 60px rgba(0,0,0,.55);}
 .shot{display:block;position:relative;overflow:hidden;background:#0c0c0c;border-bottom:1px solid var(--line);}
-.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;transition:transform .6s var(--ease);}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;transition:transform .6s var(--ease);}
 .proj:hover .shot img{transform:scale(1.04);}
 .p-body{padding:26px 26px 28px;}
 .p-index{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
