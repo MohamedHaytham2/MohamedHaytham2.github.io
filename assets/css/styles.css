@@ -106,7 +106,7 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
   box-shadow:inset 0 0 0 1px rgba(16,16,16,.10);
 }
 .arch-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.arch-line path{fill:none;stroke:rgba(228,60,24,.62);stroke-width:2.2;stroke-dasharray:9 13;stroke-dashoffset:0;animation:archMarch 44s linear infinite}
+.arch-line path{fill:none;stroke:rgba(228,60,24,.62);stroke-width:2.2;stroke-dasharray:9 13;stroke-dashoffset:0;animation:archMarch 15s linear infinite}
 @keyframes archMarch{to{stroke-dashoffset:-220}}
 .portrait .mono{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:clamp(5.5rem,11vw,10rem);color:var(--ink);letter-spacing:-.02em;line-height:1}
 .portrait .mono i{color:var(--verm);font-style:italic}
