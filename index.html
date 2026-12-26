@@ -14,7 +14,7 @@
 <link rel="manifest" href="site.webmanifest" />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=21" />
+<link rel="stylesheet" href="assets/css/styles.css?v=22" />
 </head>
 <body>
 
@@ -43,8 +43,8 @@
     try{window.sessionStorage.setItem("mhIntro","1");}catch(e){}
     window.setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },700);
   };
-  window.setTimeout(finish,950);
-  window.setTimeout(function(){ if(!done) finish(); },1500);
+  window.setTimeout(finish,2200);
+  window.setTimeout(function(){ if(!done) finish(); },3200);
 })();
 </script>
 
@@ -88,6 +88,7 @@
       </div>
       <div class="hero-side">
         <div class="portrait" role="img" aria-label="Portrait of Mohamed Haytham">
+          <span class="hero-ring" aria-hidden="true"></span>
           <span class="mono">MH<i aria-hidden="true">.</i></span>
         </div>
       </div>
@@ -147,7 +148,7 @@
         <p class="sec-sub">Eight projects: six you can open in the browser, plus a desktop app and a PHP bookstore.</p>
       </div>
 <div class="projects">
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#0E9F8A">
           <a class="shot" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener" aria-label="Open CareMate live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/caremate-poster.webp" role="img" aria-label="The CareMate welcome screen: the CareMate mark above the line Your Health, Our Priority and a Get Started button"><source src="assets/motion/caremate.mp4" type="video/mp4" /></video>
           </a>
@@ -168,7 +169,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#D2451E">
           <a class="shot" href="https://mohamedhaytham2.github.io/jamar-restaurant/" target="_blank" rel="noopener" aria-label="Open the Jamar restaurant site live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/jamar-poster.webp" role="img" aria-label="The Jamar restaurant site: sticky nav with the Jamar mark, a hero headline reading Food straight from the fire, to your table, and a wood-fired pizza card"><source src="assets/motion/jamar.mp4" type="video/mp4" /></video>
           </a>
@@ -189,7 +190,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#C09A63">
           <a class="shot" href="https://mohamedhaytham2.github.io/miras-furniture/" target="_blank" rel="noopener" aria-label="Open the Nawa furniture site live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/nawa-poster.webp" role="img" aria-label="The Nawa furniture site: the Nawa wordmark in a navy header, a hero headline reading Furniture that makes a house feel like yours, and a best-seller card for the Aurelia sofa"><source src="assets/motion/nawa.mp4" type="video/mp4" /></video>
           </a>
@@ -210,7 +211,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#5B7CFA">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener" aria-label="Open the profile page live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/profile-page-poster.webp" role="img" aria-label="Personal profile page screenshot"><source src="assets/motion/profile-page.mp4" type="video/mp4" /></video>
           </a>
@@ -231,7 +232,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#3ECF6B">
           <a class="shot" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener" aria-label="Open the radar presentation live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/radar-poster.webp" role="img" aria-label="The ultrasonic radar build: Arduino, servo and distance sensor on a breadboard"><source src="assets/motion/radar.mp4" type="video/mp4" /></video>
           </a>
@@ -252,7 +253,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#7C6CF0">
           <div class="shot"><video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/student-system-poster.webp" role="img" aria-label="The Student Management System in motion: the STUDENT SYSTEM sign-in panel, then the dashboard with its counters and the Recent Students table"><source src="assets/motion/student-system.mp4" type="video/mp4" /></video></div>
           <div class="proj-meta">
             <div class="proj-head">
@@ -268,7 +269,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#C4643A">
           <div class="shot">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/kotobi-poster.webp" role="img" aria-label="The Kotobi bookstore: search and category filter above book cards showing status, author and price in EGP, with buy and borrow buttons"><source src="assets/motion/kotobi.mp4" type="video/mp4" /></video>
           </div>
@@ -286,7 +287,7 @@
           </div>
         </article>
 
-                <article class="proj reveal">
+                <article class="proj reveal" style="--ring:#D9A05B">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465-/" target="_blank" rel="noopener" aria-label="Open the second profile page live">
             <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/profile-two-poster.webp" role="img" aria-label="The second profile page in motion: the name and intro, then the studies, skills and hobbies sections, then the contact form"><source src="assets/motion/profile-two.mp4" type="video/mp4" /></video>
           </a>
