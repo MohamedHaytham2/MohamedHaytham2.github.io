@@ -215,7 +215,7 @@ body.menu-open .burger span:nth-child(2){transform:translateX(-50%) translateY(-
 /* responsive */
 @media (max-width:1020px){
   .hero-in{grid-template-columns:1fr;gap:2.5rem}
-  .hero-mark{order:-1;min-height:16rem;justify-items:start}
+  .hero-mark{min-height:16rem;justify-items:start;margin-top:.5rem}
   .mono-circle{width:12rem}
   .chip-a{left:auto;right:0;top:0}
   .chip-b{bottom:0;right:0}
