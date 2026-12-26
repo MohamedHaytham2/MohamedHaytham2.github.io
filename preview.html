@@ -486,7 +486,7 @@
     var word = roles[ri];
     if (!deleting) {
       ci++;
-      if (ci === word.length) { deleting = true; return setTimeout(tick, 1600); }
+      if (ci === word.length) { roleEl.textContent = word; deleting = true; return setTimeout(tick, 1600); }
     } else {
       ci--;
       if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
