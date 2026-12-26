@@ -153,6 +153,13 @@ body.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45de
 .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
 .shot-vid{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--ink-2)}
 .proj-meta{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);padding-top:clamp(1.1rem,2.2vh,1.6rem);align-items:start}
+.proj--dark{background:var(--ink);border-radius:26px;padding:clamp(1.1rem,2.2vw,1.9rem);box-shadow:inset 0 0 0 1px rgba(242,240,228,.14)}
+.proj--dark .proj-head h3{color:var(--cream)}
+.proj--dark .proj-body p{color:rgba(242,240,228,.74)}
+.proj--dark .proj-cat{color:rgba(242,240,228,.58)}
+.proj--dark .proj-num{color:var(--verm)}
+.proj--dark .shot{box-shadow:inset 0 0 0 1px rgba(242,240,228,.2)}
+.proj--dark .links .link{border-color:rgba(242,240,228,.3)}
 .proj-num{font-size:.74rem;letter-spacing:.16em;color:var(--verm);font-weight:700}
 .proj-head h3{font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin-top:.45rem}
 .proj-cat{margin-top:.5rem;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
@@ -265,12 +272,12 @@ html.intro-on .intro{
   opacity:1;transition:opacity .45s ease;
 }
 html.intro-lock body{overflow:hidden}
-.intro-mark{position:relative;width:min(56vw,320px);aspect-ratio:1;display:grid;place-items:center}
+.intro-mark{position:relative;width:min(70vw,430px);aspect-ratio:1;display:grid;place-items:center}
 .intro-mono{font-weight:800;font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.06em;color:var(--cream);line-height:1}
 .intro-mono i{color:var(--verm);font-style:normal}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
-.ring-in{inset:0;border:2px dashed rgba(242,240,228,.55);animation:ringSpin 5s linear infinite}
-.ring-out{inset:-22%;border:2px dashed rgba(228,60,24,.6);animation:ringSpin 7s linear infinite reverse}
+.ring-in{inset:0;border:2px dashed rgba(242,240,228,.55);animation:ringSpin 11s linear infinite}
+.ring-out{inset:-20%;border:2px dashed rgba(228,60,24,.6);animation:ringSpin 17s linear infinite reverse}
 .intro.is-out{opacity:0}
 .intro.is-out .ring{animation-play-state:paused}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
@@ -280,7 +287,7 @@ html.intro-lock body{overflow:hidden}
   html.intro-on .intro{transition:none}
 }
 @media (max-width:520px){
-  .intro-mark{width:min(64vw,240px)}
-  .ring-out{inset:-18%}
+  .intro-mark{width:min(70vw,300px)}
+  .ring-out{inset:-13%}
 
 }
