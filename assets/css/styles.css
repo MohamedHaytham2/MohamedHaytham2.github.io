@@ -318,6 +318,7 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
 .hero-gear .gear-cap{margin-top:.55rem;font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;line-height:1;color:rgba(189,166,150,.72);white-space:nowrap}
 .hero-gear .gear-hp{left:-3%;width:min(34vw,470px)}
 .hero-gear .gear-asus{left:33%;width:min(31vw,430px)}
+.hero-gear .gear-asus .gear{-webkit-mask-image:none;mask-image:none}
 .hero-in{z-index:1}
 @media (max-width:1024px){
   .hero-gear .gear-set{bottom:11%}
