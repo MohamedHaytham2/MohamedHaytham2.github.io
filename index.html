@@ -20,35 +20,32 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=10" />
+<link rel="stylesheet" href="assets/css/styles.css?v=9" />
 </head>
 <body>
 
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
 <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#home" aria-label="Mohamed Haytham, home">
-      <span class="brand-mark" aria-hidden="true">MH</span>
-      <span class="brand-txt"><b>Mohamed Haytham</b><i>Front-end developer</i></span>
-    </a>
+    <a class="brand" href="#home" aria-label="Mohamed Haytham, home">MH<span aria-hidden="true">.</span></a>
     <nav class="nav" id="nav" aria-label="Sections">
       <a href="#home" class="is-active">Home</a>
-      <a href="#work">Work</a>
-      <a href="#inside">Inside</a>
-      <a href="#skills">Skills</a>
       <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="topbar-end">
-      <button class="fs-btn" id="fsToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">
-        <svg class="i-expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" /></svg>
-        <svg class="i-collapse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5" /></svg>
-      </button>
-      <a class="btn btn-fill btn-sm topbar-cta" href="mailto:mohamed.haitham2077@gmail.com">Hire me <span aria-hidden="true">↗</span></a>
-      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
-    </div>
+    <button class="fs-btn" id="fsToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">
+      <svg class="i-expand" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" /></svg>
+      <svg class="i-collapse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5" /></svg>
+    </button>
+    <a class="btn btn-fill btn-sm topbar-cta" href="mailto:mohamed.haitham2077@gmail.com">Hire me</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -58,79 +55,141 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="badge"><span class="dot" aria-hidden="true"></span>Open to work · Front-end developer</p>
-        <h1>I build <em>interfaces</em><br />that feel alive.</h1>
-        <p class="hero-lead">I'm Mohamed Haytham, a Computer Science and Engineering student at New Mansoura University. I turn designs into fast, responsive React interfaces, and every project here that is hosted has a live demo you can open.</p>
+        <p class="eyebrow"><i aria-hidden="true"></i>Hi, I'm</p>
+        <h1>Mohamed<br />Haytham</h1>
+        <p class="hero-role">Front-End Developer <span class="sep" aria-hidden="true">/</span> React.js</p>
+        <p class="hero-line">Computer Science and Engineering student at New Mansoura University, building responsive interfaces with React.js, Vite and Tailwind CSS.</p>
         <div class="hero-cta">
-          <a class="btn btn-fill" href="#work">See my work <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-line" href="mailto:mohamed.haitham2077@gmail.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
-            Email me
-          </a>
+          <a class="btn btn-fill" href="mailto:mohamed.haitham2077@gmail.com">Hire me <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-line" href="#projects">See my work</a>
         </div>
-        <ul class="stats" aria-label="At a glance">
-          <li>
-            <span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-            <b>6</b><i>Projects shipped</i>
-          </li>
-          <li>
-            <span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
-            <b>4</b><i>Live demos</i>
-          </li>
-          <li>
-            <span class="stat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></span>
-            <b>15</b><i>Technologies</i>
-          </li>
+        <ul class="socials" aria-label="Profiles">
+          <li><a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"/><circle cx="12" cy="12" r="3.6"/><path d="M17.2 6.8h.01"/></svg>
+          </a></li>
+          <li><a href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>
+          </a></li>
+          <li><a href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A5.4 5.4 0 0 1 15.3 2h-3.2v13.2a2.6 2.6 0 1 1-1.85-2.49V9.44a5.9 5.9 0 1 0 5.05 5.84V9.03a8.5 8.5 0 0 0 4.7 1.42V7.25a5.1 5.1 0 0 1-3.4-1.43Z"/></svg>
+          </a></li>
         </ul>
       </div>
 
-      <aside class="hero-feature">
-        <a class="feature-card" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener" aria-label="Open CareMate live">
-          <img src="assets/shots/caremate-2.webp" width="1400" height="800" alt="CareMate app screen: medication and appointment cards over a health dashboard" />
-          <span class="feature-tag">Live project</span>
-          <span class="feature-go" aria-hidden="true">↗</span>
-          <div class="feature-cap">
-            <p class="kicker">01 — Health app</p>
-            <h2>CareMate</h2>
-            <p>Medications, appointments and vitals in one bilingual PWA.</p>
-          </div>
-        </a>
-      </aside>
+      <div class="hero-mark">
+        <div class="mono-circle">
+          <span class="ring" aria-hidden="true"></span>
+          <span class="ring ring-2" aria-hidden="true"></span>
+          <span class="initials">MH</span>
+        </div>
+        <span class="chip chip-a">Based in Egypt</span>
+        <span class="chip chip-b">React.js</span>
+        <span class="chip chip-c">Open to work</span>
+      </div>
     </div>
+
     <div class="wrap hero-strip">
       <span><i aria-hidden="true">◆</i> Computer Science and Engineering</span>
+      <span><i aria-hidden="true">◆</i> Front-end developer</span>
       <span><i aria-hidden="true">◆</i> New Mansoura University</span>
-      <span><i aria-hidden="true">◆</i> React.js · Vite · Tailwind CSS</span>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="section" id="work">
+  <!-- ABOUT -->
+  <section class="section" id="about">
     <div class="wrap">
-      <div class="sec-top reveal">
-        <div class="sec-head">
-          <p class="kicker">02 — Work</p>
-          <h2>Selected work</h2>
-          <p class="sec-sub">Six projects: four open in the browser, plus a C# desktop app and a PHP bookstore.</p>
+      <div class="sec-head reveal">
+        <p class="kicker">01 — About</p>
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm a <strong>Computer Science and Engineering student</strong> at New Mansoura University in Egypt and a <strong>front-end developer</strong>. I build responsive interfaces with React.js, JavaScript, Vite and Tailwind CSS, and I care about clean UI and UX on every screen size.</p>
+          <p>I'm working my way toward full-stack, starting with Node.js, and every project that is hosted has a live demo so it can be opened and tried.</p>
+          <div class="about-edu">
+            <article class="edu">
+              <p class="kicker">Now</p>
+              <h3>Computer Science and Engineering</h3>
+              <p class="edu-where">New Mansoura University, Egypt</p>
+            </article>
+            <article class="edu">
+              <p class="kicker">Field training</p>
+              <h3>FT-WEB-101</h3>
+              <p class="edu-where">Web development track</p>
+            </article>
+          </div>
         </div>
-        <a class="sec-link" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">All repositories <span aria-hidden="true">↗</span></a>
+        <aside class="facts reveal" aria-label="At a glance">
+          <p class="facts-t">At a glance</p>
+          <dl>
+            <div><dt>Role</dt><dd>Front-End Developer</dd></div>
+            <div><dt>Focus</dt><dd>React.js · Vite · Tailwind CSS</dd></div>
+            <div><dt>Learning</dt><dd>Node.js · full-stack</dd></div>
+            <div><dt>Studying</dt><dd>Computer Science and Engineering</dd></div>
+            <div><dt>Based in</dt><dd>Egypt</dd></div>
+          </dl>
+        </aside>
       </div>
+    </div>
+  </section>
 
-      <div class="tabs reveal" role="group" aria-label="Filter projects">
-        <button class="tab is-active" type="button" data-cat="all" aria-pressed="true">All <span>6</span></button>
-        <button class="tab" type="button" data-cat="web" aria-pressed="false">Web <span>4</span></button>
-        <button class="tab" type="button" data-cat="desktop" aria-pressed="false">Desktop <span>1</span></button>
-        <button class="tab" type="button" data-cat="php" aria-pressed="false">PHP <span>1</span></button>
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">02 — Services</p>
+        <h2>What I do</h2>
       </div>
+      <div class="grid-3">
+        <article class="card svc reveal">
+          <span class="num" aria-hidden="true">01</span>
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.5 6 3 12l5.5 6M15.5 6 21 12l-5.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Front-end development</h3>
+          <p>Responsive interfaces with React.js, JavaScript, HTML5, CSS3 and Tailwind CSS, built with Vite.</p>
+        </article>
+        <article class="card svc reveal">
+          <span class="num" aria-hidden="true">02</span>
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>UI/UX and responsive crafting</h3>
+          <p>Layouts that hold up from a phone to a desktop: clean spacing, clear type, and a design taken from Figma to code.</p>
+        </article>
+        <article class="card svc reveal">
+          <span class="num" aria-hidden="true">03</span>
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Back-end foundations</h3>
+          <p>Node.js basics and a small server behind CareMate, on the way to full-stack. Docker for shipping.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <div class="grid-projects" id="projGrid">
-        <article class="card proj reveal" data-cat="web">
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">03 — Projects</p>
+        <h2>Projects</h2>
+        <p class="sec-sub">Six projects: four you can open in the browser, plus a desktop app and a PHP bookstore.</p>
+      </div>
+      <div class="grid-projects">
+        <article class="card proj reveal">
           <a class="shot" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener" aria-label="Open CareMate live">
             <img src="assets/shots/caremate-2.webp" width="1400" height="800" alt="CareMate app screenshot" loading="lazy" />
-            <span class="shot-tag">Live</span>
           </a>
           <div class="proj-body">
-            <p class="kicker">01 — Health</p>
+            <p class="kicker">01 / Health</p>
             <h3>CareMate</h3>
             <p>A health app for medications, appointments, blood pressure and sugar readings, plus an SOS button. Bilingual with a right-to-left layout, spoken replies, an assistant behind a small Node server, and a Dockerfile.</p>
             <ul class="tags"><li>React.js</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>PWA</li></ul>
@@ -141,13 +200,12 @@
           </div>
         </article>
 
-        <article class="card proj reveal" data-cat="web">
+        <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener" aria-label="Open the radar presentation live">
             <img src="assets/shots/radar-build.webp" width="1000" height="563" alt="The ultrasonic radar build: Arduino, servo and distance sensor on a breadboard" loading="lazy" />
-            <span class="shot-tag">Live</span>
           </a>
           <div class="proj-body">
-            <p class="kicker">02 — Hardware</p>
+            <p class="kicker">02 / Hardware</p>
             <h3>Ultrasonic Radar</h3>
             <p>An interactive slide deck for an Arduino and Processing radar project: animated slides, the wiring diagram, and photos of the build from every angle. Plain HTML, CSS and JavaScript on GitHub Pages.</p>
             <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Arduino</li><li>Processing</li></ul>
@@ -158,13 +216,12 @@
           </div>
         </article>
 
-        <article class="card proj reveal" data-cat="web">
+        <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener" aria-label="Open the profile page live">
             <img src="assets/shots/profile-page.webp" width="1400" height="800" alt="Personal profile page screenshot" loading="lazy" />
-            <span class="shot-tag">Live</span>
           </a>
           <div class="proj-body">
-            <p class="kicker">03 — Field training</p>
+            <p class="kicker">03 / Field training</p>
             <h3>Profile Page</h3>
             <p>Field-training task one: a one-page personal profile with a nav bar, a hero, an about section, interest cards that lift on hover, and a light and dark theme toggle.</p>
             <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Theme toggle</li></ul>
@@ -175,7 +232,8 @@
           </div>
         </article>
 
-        <article class="card proj reveal" data-cat="desktop">
+
+        <article class="card proj reveal">
           <div class="shot slider" data-slider role="group" aria-roledescription="carousel" aria-label="Student Management System screenshots">
             <img class="slide is-active" src="assets/shots/student-login.webp" width="1600" height="900" alt="The Student Management System login screen: the university header and the STUDENT SYSTEM sign-in panel" loading="lazy" />
             <img class="slide" src="assets/shots/student-dashboard.webp" width="1600" height="900" alt="The Student Management System dashboard: counters for total, active, waiting-list and graduated students above the Recent Students table" loading="lazy" />
@@ -185,38 +243,33 @@
               <button class="sl-dot is-active" type="button" aria-label="Show the login screenshot" aria-current="true"></button>
               <button class="sl-dot" type="button" aria-label="Show the dashboard screenshot"></button>
             </div>
-            <span class="shot-tag">Desktop</span>
           </div>
           <div class="proj-body">
-            <p class="kicker">04 — Desktop</p>
+            <p class="kicker">04 / Desktop</p>
             <h3>Student Management System</h3>
             <p>A C# WinForms desktop app for the Faculty of Computer Science and Engineering at New Mansoura University: a login, a dashboard with live counters, a student directory with search, edit and delete, an add-student form, a waiting list, sorting by any column, department reports that export to CSV, and an audit log of every change.</p>
             <ul class="tags"><li>C#</li><li>.NET</li><li>WinForms</li><li>CSV export</li></ul>
-            <div class="links"><span class="link dim">Not on GitHub yet</span></div>
           </div>
         </article>
 
-        <article class="card proj reveal" data-cat="php">
+        <article class="card proj reveal">
           <div class="shot">
             <img src="assets/shots/kotobi.webp" width="1600" height="900" alt="The Kotobi bookstore: search and category filter above book cards showing status, author and price in EGP, with buy and borrow buttons" loading="lazy" />
-            <span class="shot-tag">PHP</span>
           </div>
           <div class="proj-body">
-            <p class="kicker">05 — Books</p>
+            <p class="kicker">05 / Books</p>
             <h3>Kotobi</h3>
             <p>A bookstore built with PHP and MySQL: a right-to-left Arabic storefront with search by book name or author and a category filter, book cards with the price in EGP and buy or borrow buttons, and an admin side that approves or rejects purchase and borrow requests, tracks due dates, and adds or edits the books.</p>
             <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>RTL</li></ul>
-            <div class="links"><span class="link dim">Not on GitHub yet</span></div>
           </div>
         </article>
 
-        <article class="card proj reveal" data-cat="web">
+        <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465-/" target="_blank" rel="noopener" aria-label="Open the second profile page live">
             <img src="assets/shots/profile-page-v2.webp" width="1400" height="800" alt="Second profile page screenshot" loading="lazy" />
-            <span class="shot-tag">Live</span>
           </a>
           <div class="proj-body">
-            <p class="kicker">06 — Field training</p>
+            <p class="kicker">06 / Field training</p>
             <h3>Profile Page, take two</h3>
             <p>The same field-training task built again from scratch in plainer HTML: sections for studies, skills and hobbies, a contact form and a dark-mode toggle.</p>
             <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Forms</li></ul>
@@ -227,71 +280,16 @@
           </div>
         </article>
       </div>
-      <p class="empty" id="projEmpty" hidden>No projects in this category yet.</p>
-    </div>
-  </section>
-
-  <!-- INSIDE THE BUILD -->
-  <section class="section" id="inside">
-    <div class="wrap">
-      <div class="sec-head sec-center reveal">
-        <p class="kicker">03 — Inside the build</p>
-        <h2>Screens from the work</h2>
-        <p class="sec-sub">A closer look at what these projects actually look like once they are running.</p>
-      </div>
-
-      <div class="inside-grid">
-        <div class="gallery reveal">
-          <figure class="g-item">
-            <img src="assets/shots/caremate-2.webp" width="1400" height="800" alt="CareMate health dashboard" loading="lazy" />
-            <figcaption>CareMate dashboard</figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="assets/shots/student-dashboard.webp" width="1600" height="900" alt="Student Management System dashboard with counters and a recent students table" loading="lazy" />
-            <figcaption>Student counters</figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="assets/shots/radar-build.webp" width="1000" height="563" alt="The ultrasonic radar hardware build" loading="lazy" />
-            <figcaption>Radar hardware</figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="assets/shots/kotobi.webp" width="1600" height="900" alt="The Kotobi bookstore storefront" loading="lazy" />
-            <figcaption>Kotobi storefront</figcaption>
-          </figure>
-        </div>
-
-        <ul class="features reveal">
-          <li>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="16" rx="2.5"/><rect x="17" y="9" width="4.5" height="11" rx="1.5"/><path d="M6 16h6"/></svg></span>
-            <div><h3>Responsive by default</h3><p>Every layout is built phone first and checked from 360 to 1920 wide, with no sideways scroll.</p></div>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(120 12 12)"/></svg></span>
-            <div><h3>Component thinking</h3><p>React and Vite: small components, shared styles, and screens that stay consistent as they grow.</p></div>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M16 9h4v9a2 2 0 0 1-4 0z"/></svg></span>
-            <div><h3>Bilingual and right-to-left</h3><p>Arabic and English layouts, including the flipped storefront in Kotobi and the RTL mode in CareMate.</p></div>
-          </li>
-          <li>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/></svg></span>
-            <div><h3>Live demos, not mockups</h3><p>Anything that is hosted is linked here and opens in the browser, so you can try it instead of reading about it.</p></div>
-          </li>
-        </ul>
-      </div>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section class="section" id="skills">
     <div class="wrap">
-      <div class="sec-top reveal">
-        <div class="sec-head">
-          <p class="kicker">04 — Skills</p>
-          <h2>Skills</h2>
-          <p class="sec-sub">The stack I build with, and the tools around it.</p>
-        </div>
-        <p class="sec-link quiet">15 technologies · 3 groups</p>
+      <div class="sec-head reveal">
+        <p class="kicker">04 — Skills</p>
+        <h2>Skills</h2>
+        <p class="sec-sub">The stack I build with.</p>
       </div>
 
       <div class="skill-group reveal">
@@ -337,81 +335,63 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="kicker">05 — About</p>
-        <h2>About me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>I'm a <strong>Computer Science and Engineering student</strong> at New Mansoura University in Egypt and a <strong>front-end developer</strong>. I build responsive interfaces with React.js, JavaScript, Vite and Tailwind CSS, and I care about clean UI and UX on every screen size.</p>
-          <p>I'm working my way toward full-stack, starting with Node.js, and every project that is hosted has a live demo so it can be opened and tried.</p>
-          <div class="about-edu">
-            <article class="edu">
-              <p class="kicker">Now</p>
-              <h3>Computer Science and Engineering</h3>
-              <p class="edu-where">New Mansoura University, Egypt</p>
-            </article>
-            <article class="edu">
-              <p class="kicker">Field training</p>
-              <h3>FT-WEB-101</h3>
-              <p class="edu-where">Web development track</p>
-            </article>
-          </div>
-        </div>
-        <aside class="facts reveal" aria-label="At a glance">
-          <p class="facts-t">At a glance</p>
-          <dl>
-            <div><dt>Role</dt><dd>Front-End Developer</dd></div>
-            <div><dt>Focus</dt><dd>React.js · Vite · Tailwind CSS</dd></div>
-            <div><dt>Learning</dt><dd>Node.js · full-stack</dd></div>
-            <div><dt>Studying</dt><dd>Computer Science and Engineering</dd></div>
-            <div><dt>Based in</dt><dd>Egypt</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="section" id="contact">
     <div class="wrap">
-      <div class="sec-head sec-center reveal">
-        <p class="kicker">06 — Get in touch</p>
-        <h2>Let's build something</h2>
-        <p class="sec-sub">A project, an internship or a question about any of the work above: pick whichever way is easiest.</p>
+      <div class="sec-head reveal">
+        <p class="kicker">05 — Contact</p>
+        <h2>Let's work together</h2>
+        <p class="sec-sub">Have a project in mind, or want to talk about an opportunity? Reach me on any of these.</p>
       </div>
-
-      <div class="contact-grid">
-        <form class="card panel reveal" id="msgForm" novalidate>
-          <div class="panel-head">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6 2.5 2.5 6z"/><path d="M21 3 9 13"/></svg></span>
-            <div><h3>Send a message</h3><p>Write it here and it opens in your mail app, ready to send.</p></div>
-          </div>
-          <label class="field"><span>Your name</span><input id="fName" name="name" type="text" placeholder="e.g. Sara Ahmed" autocomplete="name" required /></label>
-          <label class="field"><span>Your email</span><input id="fMail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
-          <label class="field"><span>Message</span><textarea id="fMsg" name="message" rows="4" placeholder="What do you have in mind?" required></textarea></label>
-          <button class="btn btn-fill btn-block" type="submit">Open in mail app <span aria-hidden="true">↗</span></button>
-          <p class="form-note" id="formNote" role="status">Nothing is sent from this page itself. Your mail app opens with the message filled in.</p>
-        </form>
-
-        <div class="card panel reveal">
-          <div class="panel-head">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v13H4z"/><path d="m4 6.5 8 6 8-6"/></svg></span>
-            <div><h3>Or reach me directly</h3><p>Email is the fastest, and these are all open.</p></div>
-          </div>
-          <div class="direct">
-            <div class="direct-row">
-              <div><span class="d-label">Email</span><a href="mailto:mohamed.haitham2077@gmail.com">mohamed.haitham2077@gmail.com</a></div>
-              <button class="copy" type="button" id="copyMail" data-mail="mohamed.haitham2077@gmail.com">Copy</button>
-            </div>
-            <a class="direct-row link-row" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener"><div><span class="d-label">GitHub</span><span>@MohamedHaytham2</span></div><span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="direct-row link-row" href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener"><div><span class="d-label">LinkedIn</span><span>Mohamed Haytham</span></div><span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="direct-row link-row" href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener"><div><span class="d-label">Instagram</span><span>@mohamed.haitham_1</span></div><span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+      <div class="grid-3 contact-grid">
+        <a class="card contact reveal" href="mailto:mohamed.haitham2077@gmail.com">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Email</h3>
+          <p>mohamed.haitham2077@gmail.com</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card contact reveal" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </span>
+          <h3>GitHub</h3>
+          <p>@MohamedHaytham2 — four of these are open source.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card contact reveal" href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg>
+          </span>
+          <h3>LinkedIn</h3>
+          <p>Mohamed Haytham — connect and let's talk.</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card contact reveal" href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"/><circle cx="12" cy="12" r="3.6"/><path d="M17.2 6.8h.01"/></svg>
+          </span>
+          <h3>Instagram</h3>
+          <p>@mohamed.haitham_1</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card contact reveal" href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>
+          </span>
+          <h3>Facebook</h3>
+          <p>mohamed.haitham1.7</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="card contact reveal" href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A5.4 5.4 0 0 1 15.3 2h-3.2v13.2a2.6 2.6 0 1 1-1.85-2.49V9.44a5.9 5.9 0 1 0 5.05 5.84V9.03a8.5 8.5 0 0 0 4.7 1.42V7.25a5.1 5.1 0 0 1-3.4-1.43Z"/></svg>
+          </span>
+          <h3>TikTok</h3>
+          <p>@medo.medo64</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </section>
@@ -419,51 +399,29 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#home" aria-label="Mohamed Haytham, home">
-          <span class="brand-mark" aria-hidden="true">MH</span>
-          <span class="brand-txt"><b>Mohamed Haytham</b><i>Front-end developer</i></span>
-        </a>
-        <p class="foot-blurb">Computer Science and Engineering student and front-end developer in Egypt. I build responsive, accessible interfaces with React.js, and I am working my way toward full-stack.</p>
-        <ul class="socials" aria-label="Profiles">
-          <li><a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
-          <li><a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg></a></li>
-          <li><a href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"/><circle cx="12" cy="12" r="3.6"/><path d="M17.2 6.8h.01"/></svg></a></li>
-          <li><a href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg></a></li>
-          <li><a href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A5.4 5.4 0 0 1 15.3 2h-3.2v13.2a2.6 2.6 0 1 1-1.85-2.49V9.44a5.9 5.9 0 1 0 5.05 5.84V9.03a8.5 8.5 0 0 0 4.7 1.42V7.25a5.1 5.1 0 0 1-3.4-1.43Z"/></svg></a></li>
-        </ul>
+    <div class="foot-top">
+      <div>
+        <p class="kicker">Mohamed Haytham</p>
+        <h2 class="foot-h">Let's build<br /><em>something good.</em></h2>
       </div>
-
-      <div class="foot-col">
-        <p class="foot-t">Based in</p>
-        <p>Egypt</p>
-        <p class="dim">Open to remote and on-site work</p>
-      </div>
-
-      <div class="foot-col">
-        <p class="foot-t">Studying</p>
-        <p>Computer Science and Engineering</p>
-        <p class="dim">New Mansoura University</p>
-        <p class="dim">FT-WEB-101 field training</p>
-      </div>
-
-      <div class="foot-col">
-        <p class="foot-t">Contact</p>
-        <a href="mailto:mohamed.haitham2077@gmail.com">Email</a>
-        <a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <a class="btn btn-fill" href="mailto:mohamed.haitham2077@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
     </div>
-
     <div class="foot-bar">
       <span>© <span id="year">2026</span> Mohamed Haytham</span>
-      <span>Designed and built by Mohamed Haytham</span>
       <span>HTML · CSS · JavaScript</span>
+      <span>Designed and built by Mohamed Haytham</span>
+    </div>
+    <div class="foot-socials">
+      <a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener">TikTok</a>
+      <a href="mailto:mohamed.haitham2077@gmail.com">Email</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>

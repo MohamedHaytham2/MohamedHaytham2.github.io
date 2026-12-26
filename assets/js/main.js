@@ -42,36 +42,11 @@
         el.classList.add("in");
         revealObserver.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     revealables.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealables.forEach(function (el) { el.classList.add("in"); });
   }
-
-  /* project filter tabs */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab[data-cat]"));
-  var cards = Array.prototype.slice.call(document.querySelectorAll("#projGrid [data-cat]"));
-  var empty = document.getElementById("projEmpty");
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      var cat = tab.getAttribute("data-cat");
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      var shown = 0;
-      cards.forEach(function (card) {
-        var match = cat === "all" || card.getAttribute("data-cat") === cat;
-        card.classList.toggle("is-hidden", !match);
-        if (match) {
-          shown += 1;
-          card.classList.add("in");
-        }
-      });
-      if (empty) empty.hidden = shown > 0;
-    });
-  });
 
   /* active nav link */
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
@@ -143,65 +118,6 @@
     });
   });
 
-  /* message form: compose a mailto with the text filled in */
-  var form = document.getElementById("msgForm");
-  if (form) {
-    var note = document.getElementById("formNote");
-    var baseNote = note ? note.textContent : "";
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = (document.getElementById("fName").value || "").trim();
-      var mail = (document.getElementById("fMail").value || "").trim();
-      var msg = (document.getElementById("fMsg").value || "").trim();
-      if (!name || !mail || !msg) {
-        if (note) {
-          note.textContent = "Fill in your name, your email and a message first.";
-          note.classList.add("is-error");
-        }
-        return;
-      }
-      var subject = "Website message from " + name;
-      var body = msg + "\n\n— " + name + "\n" + mail;
-      var href = "mailto:mohamed.haitham2077@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      if (note) {
-        note.classList.remove("is-error");
-        note.textContent = "Opening your mail app with the message filled in. If nothing opens, the address is mohamed.haitham2077@gmail.com.";
-      }
-      window.location.href = href;
-    });
-    form.addEventListener("input", function () {
-      if (!note) return;
-      note.classList.remove("is-error");
-      note.textContent = baseNote;
-    });
-  }
-
-  /* copy the email address */
-  var copyBtn = document.getElementById("copyMail");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var value = copyBtn.getAttribute("data-mail") || "";
-      var done = function () {
-        copyBtn.textContent = "Copied";
-        copyBtn.classList.add("is-done");
-        setTimeout(function () {
-          copyBtn.textContent = "Copy";
-          copyBtn.classList.remove("is-done");
-        }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, function () {});
-      } else {
-        var tmp = document.createElement("textarea");
-        tmp.value = value;
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand("copy"); done(); } catch (err) {}
-        document.body.removeChild(tmp);
-      }
-    });
-  }
-
   /* fullscreen */
   var fsBtn = document.getElementById("fsToggle");
   var fsRoot = document.documentElement;
@@ -261,7 +177,7 @@
     }
   }
 
-  /* scroll progress + sticky state */
+  /* scroll progress */
   var fill = document.getElementById("progressFill");
   var topbar = document.getElementById("topbar");
   var onScroll = function () {
