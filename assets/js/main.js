@@ -76,6 +76,48 @@
     }
   };
 
+  /* project image slider */
+  var sliders = Array.prototype.slice.call(document.querySelectorAll("[data-slider]"));
+  sliders.forEach(function (root) {
+    var slides = Array.prototype.slice.call(root.querySelectorAll("img.slide"));
+    var dots = Array.prototype.slice.call(root.querySelectorAll(".sl-dot"));
+    if (slides.length < 2) return;
+    var index = 0;
+    var show = function (n) {
+      index = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === index); });
+      dots.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === index);
+        if (i === index) { d.setAttribute("aria-current", "true"); } else { d.removeAttribute("aria-current"); }
+      });
+    };
+    Array.prototype.forEach.call(root.querySelectorAll(".sl-next"), function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); show(index + 1); });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".sl-prev"), function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); show(index - 1); });
+    });
+    dots.forEach(function (d, i) {
+      d.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); show(i); });
+    });
+    var x0 = null, y0 = null;
+    root.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+    });
+  });
+
   /* scroll progress */
   var fill = document.getElementById("progressFill");
   var topbar = document.getElementById("topbar");
