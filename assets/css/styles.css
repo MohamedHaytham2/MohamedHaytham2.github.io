@@ -475,3 +475,6 @@ body{
 .topbar{background:rgba(7,11,22,.8)}
 @media (max-width:760px){.nav{background:#0a1220}}
 .hero-gear .gear{filter:hue-rotate(185deg) saturate(.4) brightness(1.05);opacity:.4;mix-blend-mode:normal}
+
+/* the outer dashed ring follows the palette instead of the old amber */
+.ring{background:repeating-conic-gradient(from 0deg,rgba(59,130,246,.5) 0deg 3deg,rgba(59,130,246,0) 3deg 8.6deg)}
