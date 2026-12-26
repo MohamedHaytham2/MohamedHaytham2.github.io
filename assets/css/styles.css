@@ -115,8 +115,16 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
 .hero-mark{position:relative;display:grid;place-items:center;min-height:22rem}
 .mono-circle{position:relative;display:grid;place-items:center;width:clamp(13rem,26vw,19rem);aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,122,26,.45);background:radial-gradient(circle at 50% 30%,#2a170c,#170d08 70%);box-shadow:0 0 90px -10px rgba(255,122,26,.35),inset 0 0 60px rgba(255,122,26,.08)}
 .initials{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(3.4rem,8vw,5.2rem);letter-spacing:.02em;color:var(--text);text-shadow:0 0 40px rgba(255,122,26,.35)}
-.ring{position:absolute;inset:-1.6rem;border-radius:50%;border:1px dashed rgba(255,176,102,.28);animation:spin 26s linear infinite}
-.ring-2{inset:-3.2rem;border-style:solid;border-color:rgba(255,122,26,.12);animation-duration:40s;animation-direction:reverse}
+.ring{position:absolute;inset:-1.6rem;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,176,102,.62) 0deg 3deg,rgba(255,176,102,0) 3deg 8.6deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.6px));
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1.6px));
+  animation:spin 6s linear infinite}
+.ring-2{inset:-3.2rem;
+  background:repeating-conic-gradient(from 0deg,rgba(255,122,26,.4) 0deg 2.2deg,rgba(255,122,26,0) 2.2deg 7.4deg);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.5px));
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1.5px));
+  animation-duration:11s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chip{position:absolute;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);background:rgba(33,20,13,.92);font-size:.76rem;font-weight:600;color:var(--muted);box-shadow:0 10px 24px -18px #000}
 .chip-a{top:8%;left:-2%}
@@ -300,4 +308,26 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
+  .ring,.ring-2{animation:none}
+}
+
+/* hero gear backdrop: the two laptops, back to back, with their names under each */
+.hero-gear{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-gear .gear-set{position:absolute;bottom:8.6%;margin:0;display:flex;flex-direction:column;align-items:center}
+.hero-gear .gear{display:block;width:100%;height:auto;opacity:.2;-webkit-user-select:none;user-select:none;-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}
+.hero-gear .gear-cap{margin-top:.55rem;font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;line-height:1;color:rgba(189,166,150,.72);white-space:nowrap}
+.hero-gear .gear-hp{left:-3%;width:min(34vw,470px)}
+.hero-gear .gear-asus{left:33%;width:min(31vw,430px)}
+.hero-in{z-index:1}
+@media (max-width:1024px){
+  .hero-gear .gear-set{bottom:11%}
+  .hero-gear .gear-hp{width:min(40vw,360px);left:-7%}
+  .hero-gear .gear-asus{width:min(34vw,300px);left:35%}
+  .hero-gear .gear{opacity:.18}
+}
+@media (max-width:760px){
+  .hero-gear .gear-set{bottom:15%}
+  .hero-gear .gear-hp{width:104vw;left:-6%}
+  .hero-gear .gear{opacity:.16}
+  .hero-gear .gear-asus,.hero-gear .gear-cap{display:none}
 }
