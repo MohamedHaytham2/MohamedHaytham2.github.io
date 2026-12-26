@@ -1,127 +1,92 @@
 (function () {
-  'use strict';
+  "use strict";
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- loader ---------- */
-  function endIntro() {
-    document.body.classList.remove('is-loading');
-    var intro = document.getElementById('intro');
-    if (intro) setTimeout(function () { intro.style.display = 'none'; }, 900);
-  }
-  window.addEventListener('load', function () { setTimeout(endIntro, reduce ? 0 : 900); });
-  setTimeout(endIntro, 3200); // safety net
+  /* year */
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------- scroll progress ---------- */
-  var fill = document.getElementById('progressFill');
-  var head = document.getElementById('head');
-  function onScroll() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
-    if (fill) fill.style.width = (p * 100).toFixed(2) + '%';
-    if (head) head.classList.toggle('small', (window.pageYOffset || h.scrollTop) > 40);
-    activeLink();
-    statement();
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---------- active nav link ---------- */
-  var links = [].slice.call(document.querySelectorAll('.nav a'));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  function activeLink() {
-    var y = (window.pageYOffset || document.documentElement.scrollTop) + 160;
-    var idx = 0;
-    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
-    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
-  }
-
-  /* ---------- mobile menu ---------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var nav = document.getElementById('nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  /* mobile menu */
+  var burger = document.getElementById("burger");
+  var nav = document.getElementById("nav");
+  if (burger && nav) {
+    var setMenu = function (open) {
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    burger.addEventListener("click", function () {
+      setMenu(!document.body.classList.contains("menu-open"));
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
     });
   }
 
-  /* ---------- cursor ---------- */
-  var dot = document.getElementById('cursorDot');
-  var ring = document.getElementById('cursorRing');
-  if (dot && ring && window.matchMedia('(hover:hover)').matches) {
-    var rx = 0, ry = 0, tx = 0, ty = 0;
-    document.addEventListener('mousemove', function (e) {
-      document.body.classList.add('has-cursor');
-      tx = e.clientX; ty = e.clientY;
-      dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
-    });
-    (function loop() {
-      rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
-      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mouseover', function (e) {
-      var t = e.target;
-      var hit = t.closest && t.closest('a,button,.tile,.svc,.proj,.cc');
-      document.body.classList.toggle('ring-grow', !!hit);
-    });
-  }
-
-  /* ---------- typing role ---------- */
-  var roles = ['Front-End Developer', 'React.js Developer', 'UI/UX Focused', 'Computer Science Student'];
-  var roleEl = document.getElementById('roleText');
-  if (roleEl && !reduce) {
-    var ri = 0, ci = roles[0].length, deleting = false;
-    setTimeout(function tick() {
-      var word = roles[ri];
-      if (!deleting) {
-        ci++;
-        if (ci >= word.length) { ci = word.length; deleting = true; roleEl.textContent = word; return setTimeout(tick, 2200); }
-      } else {
-        ci--;
-        if (ci <= 0) { ci = 0; deleting = false; ri = (ri + 1) % roles.length; roleEl.textContent = ''; return setTimeout(tick, 320); }
-      }
-      roleEl.textContent = word.slice(0, ci);
-      setTimeout(tick, deleting ? 38 : 78);
-    }, 2600);
-  }
-
-  /* ---------- reveal on scroll ---------- */
-  var items = [].slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  /* reveal on scroll */
+  var revealables = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window && !reduce) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = Array.prototype.slice.call(el.parentNode.children).filter(function (n) {
+          return n.classList && n.classList.contains("reveal");
+        });
+        var index = Math.max(0, siblings.indexOf(el));
+        el.style.transitionDelay = Math.min(index * 70, 280) + "ms";
+        el.classList.add("in");
+        revealObserver.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el, i) {
-      el.style.transitionDelay = (Math.min(i % 6, 5) * 55) + 'ms';
-      io.observe(el);
-    });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    revealables.forEach(function (el) { revealObserver.observe(el); });
   } else {
-    items.forEach(function (el) { el.classList.add('in'); });
+    revealables.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- pinned statement ---------- */
-  var section = document.querySelector('.statement');
-  var steps = [].slice.call(document.querySelectorAll('.stmt'));
-  function statement() {
-    if (!section || !steps.length) return;
-    var rect = section.getBoundingClientRect();
-    var total = rect.height - window.innerHeight;
-    var p = total > 0 ? (-rect.top) / total : 0;
-    p = Math.max(0, Math.min(1, p));
-    var idx = Math.min(steps.length - 1, Math.floor(p * steps.length));
-    if (p >= 1) idx = steps.length - 1;
-    steps.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+  /* active nav link */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  var sections = links.map(function (a) {
+    return document.querySelector(a.getAttribute("href"));
+  }).filter(Boolean);
+
+  var setActive = function (id) {
+    links.forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+    });
+  };
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var visible = new Map();
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+      });
+      var best = null;
+      var bestRatio = 0;
+      visible.forEach(function (ratio, id) {
+        if (ratio > bestRatio) { bestRatio = ratio; best = id; }
+      });
+      if (best) setActive(best);
+    }, { rootMargin: "-40% 0px -45% 0px", threshold: [0, 0.2, 0.5, 1] });
+    sections.forEach(function (s) { sectionObserver.observe(s); });
   }
-  statement();
+
+  /* scroll progress */
+  var fill = document.getElementById("progressFill");
+  var topbar = document.getElementById("topbar");
+  var onScroll = function () {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (fill) fill.style.width = (ratio * 100).toFixed(2) + "%";
+    if (topbar) topbar.classList.toggle("is-stuck", window.scrollY > 8);
+  };
   onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 })();
