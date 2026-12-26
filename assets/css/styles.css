@@ -226,10 +226,20 @@ body.menu-open .burger span:nth-child(2){transform:translateX(-50%) translateY(-
 
 /* wide screens: fill the viewport, keep text comfortable */
 @media (min-width:821px){
-  .hero{min-height:calc(100vh - 4.25rem);min-height:calc(100svh - 4.25rem)}
+  .hero{min-height:calc(100vh - 4.35rem);min-height:calc(100svh - 4.35rem)}
   .hero-in{padding-bottom:clamp(2rem,4vw,3rem)}
 }
+/* laptops: scale the whole page up a step (18px root) */
 @media (min-width:1180px){
+  html{font-size:18px}
+  :root{--wrap:96rem}
+  .hero{padding-top:clamp(1.2rem,3vh,3rem)}
+  .hero h1{font-size:clamp(2.6rem,min(6.2vw,11vh),5.9rem)}
+  .hero-in{padding-bottom:clamp(1.2rem,3vh,3rem)}
+  .hero-cta{margin-top:clamp(1rem,2.4vh,1.9rem)}
+  .socials{margin-top:clamp(1rem,2.6vh,2rem)}
+  .hero-strip{padding-top:.9rem;padding-bottom:.9rem}
+  .hero-line{max-width:46ch}
   .grid-projects{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tiles{grid-template-columns:repeat(9,minmax(0,1fr))}
   .hero-mark{width:min(100%,24rem);justify-self:end;min-height:23rem}
@@ -240,10 +250,6 @@ body.menu-open .burger span:nth-child(2){transform:translateX(-50%) translateY(-
   .mono-circle{width:clamp(15rem,18vw,20rem)}
   .hero-mark{width:min(100%,26rem)}
   .proj-body h3{font-size:1.3rem}
-}
-@media (min-width:1600px){
-  .hero h1{font-size:clamp(4.6rem,5.4vw,5.9rem)}
-  .hero-line{max-width:48ch}
 }
 
 /* responsive */
