@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Mohamed Haytham — Front-End Developer</title>
 <meta name="description" content="Mohamed Haytham, Computer Science and Engineering student at New Mansoura University and front-end developer. I build responsive interfaces with React.js, Vite and Tailwind CSS." />
-<meta name="theme-color" content="#140c08" />
+<meta name="theme-color" content="#070b16" />
 <link rel="manifest" href="site.webmanifest" />
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/css/styles.css?v=12" />
+<link rel="stylesheet" href="assets/css/styles.css?v=14" />
 <style>
   /* Safety net for the hero photos: if the stylesheet is stale or fails to load,
      these caps keep the laptops from rendering at their full natural size. */
@@ -202,7 +202,7 @@
       <div class="grid-projects">
         <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/jamar-restaurant/" target="_blank" rel="noopener" aria-label="Open the Jamar restaurant site live">
-            <img src="assets/shots/jamar-2.webp" width="1600" height="900" alt="The Jamar restaurant site: sticky nav with the Jamar mark, a hero headline reading Food straight from the fire, to your table, and a wood-fired pizza card" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/jamar-poster.webp" role="img" aria-label="The Jamar restaurant site: sticky nav with the Jamar mark, a hero headline reading Food straight from the fire, to your table, and a wood-fired pizza card"><source src="assets/motion/jamar.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">01 / Restaurant</p>
@@ -218,7 +218,7 @@
 
         <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/miras-furniture/" target="_blank" rel="noopener" aria-label="Open the Nawa furniture site live">
-            <img src="assets/shots/nawa.webp" width="1600" height="900" alt="The Nawa furniture site: the Nawa wordmark in a navy header, a hero headline reading Furniture that makes a house feel like yours, and a best-seller card for the Aurelia sofa" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/nawa-poster.webp" role="img" aria-label="The Nawa furniture site: the Nawa wordmark in a navy header, a hero headline reading Furniture that makes a house feel like yours, and a best-seller card for the Aurelia sofa"><source src="assets/motion/nawa.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">02 / Furniture</p>
@@ -234,7 +234,7 @@
 
         <article class="card proj reveal">
           <a class="shot" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener" aria-label="Open CareMate live">
-            <img src="assets/shots/caremate-3.webp" width="960" height="540" alt="The CareMate welcome screen: the CareMate mark above the line Your Health, Our Priority and a Get Started button" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/caremate-poster.webp" role="img" aria-label="The CareMate welcome screen: the CareMate mark above the line Your Health, Our Priority and a Get Started button"><source src="assets/motion/caremate.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">03 / Health</p>
@@ -250,7 +250,7 @@
 
         <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener" aria-label="Open the radar presentation live">
-            <img src="assets/shots/radar-build.webp" width="1000" height="563" alt="The ultrasonic radar build: Arduino, servo and distance sensor on a breadboard" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/radar-poster.webp" role="img" aria-label="The ultrasonic radar build: Arduino, servo and distance sensor on a breadboard"><source src="assets/motion/radar.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">04 / Hardware</p>
@@ -266,7 +266,7 @@
 
         <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener" aria-label="Open the profile page live">
-            <img src="assets/shots/profile-page.webp" width="1400" height="800" alt="Personal profile page screenshot" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/profile-page-poster.webp" role="img" aria-label="Personal profile page screenshot"><source src="assets/motion/profile-page.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">05 / Field training</p>
@@ -281,16 +281,7 @@
         </article>
 
         <article class="card proj reveal">
-          <div class="shot slider" data-slider role="group" aria-roledescription="carousel" aria-label="Student Management System screenshots">
-            <img class="slide is-active" src="assets/shots/student-login.webp" width="1600" height="900" alt="The Student Management System login screen: the university header and the STUDENT SYSTEM sign-in panel" loading="lazy" />
-            <img class="slide" src="assets/shots/student-dashboard.webp" width="1600" height="900" alt="The Student Management System dashboard: counters for total, active, waiting-list and graduated students above the Recent Students table" loading="lazy" />
-            <button class="sl-nav sl-prev" type="button" aria-label="Previous screenshot">&#8249;</button>
-            <button class="sl-nav sl-next" type="button" aria-label="Next screenshot">&#8250;</button>
-            <div class="sl-dots">
-              <button class="sl-dot is-active" type="button" aria-label="Show the login screenshot" aria-current="true"></button>
-              <button class="sl-dot" type="button" aria-label="Show the dashboard screenshot"></button>
-            </div>
-          </div>
+          <div class="shot"><video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/student-system-poster.webp" role="img" aria-label="The Student Management System in motion: the STUDENT SYSTEM sign-in panel, then the dashboard with its counters and the Recent Students table"><source src="assets/motion/student-system.mp4" type="video/mp4" /></video></div>
           <div class="proj-body">
             <p class="kicker">06 / Desktop</p>
             <h3>Student Management System</h3>
@@ -301,7 +292,7 @@
 
         <article class="card proj reveal">
           <div class="shot">
-            <img src="assets/shots/kotobi.webp" width="1600" height="900" alt="The Kotobi bookstore: search and category filter above book cards showing status, author and price in EGP, with buy and borrow buttons" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/kotobi-poster.webp" role="img" aria-label="The Kotobi bookstore: search and category filter above book cards showing status, author and price in EGP, with buy and borrow buttons"><source src="assets/motion/kotobi.mp4" type="video/mp4" /></video>
           </div>
           <div class="proj-body">
             <p class="kicker">07 / Books</p>
@@ -313,7 +304,7 @@
 
         <article class="card proj reveal">
           <a class="shot" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465-/" target="_blank" rel="noopener" aria-label="Open the second profile page live">
-            <img src="assets/shots/profile-page-v2.webp" width="1400" height="800" alt="Second profile page screenshot" loading="lazy" />
+            <video class="shot-vid" autoplay muted loop playsinline preload="none" poster="assets/motion/profile-two-poster.webp" role="img" aria-label="The second profile page in motion: the name and intro, then the studies, skills and hobbies sections, then the contact form"><source src="assets/motion/profile-two.mp4" type="video/mp4" /></video>
           </a>
           <div class="proj-body">
             <p class="kicker">08 / Field training</p>
@@ -469,6 +460,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>
