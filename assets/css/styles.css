@@ -332,3 +332,146 @@ body.is-fullscreen .fs-btn .i-collapse{display:block}
   .hero-gear .gear{opacity:.30}
   .hero-gear .gear-asus,.hero-gear .gear-cap{display:none}
 }
+
+/* ============================================================
+   Polish pass: the machines become a desk band under the copy,
+   the skills wall reads as one tidy set, cards get a little depth.
+   Styles only: no markup, copy or images change.
+   ============================================================ */
+
+/* 1. hero: gear band under the copy, never behind it */
+.hero{overflow:hidden}
+.hero-gear{inset:auto 0 3.1rem 0;height:clamp(8.5rem,23vh,14rem);
+  -webkit-mask-image:linear-gradient(to top,#000 56%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to top,#000 56%,rgba(0,0,0,0) 100%)}
+.hero-gear .gear-set{bottom:.2rem}
+.hero-gear .gear{opacity:.5}
+/* the ASUS cut-out carries its own dark plate: fade its edges so no box shows */
+.hero-gear .gear-asus .gear{-webkit-mask-image:radial-gradient(ellipse at 50% 58%,#000 46%,rgba(0,0,0,0) 88%);mask-image:radial-gradient(ellipse at 50% 58%,#000 46%,rgba(0,0,0,0) 88%)}
+.hero-gear .gear-hp{left:9%;width:min(29vw,350px)}
+.hero-gear .gear-asus{left:auto;right:9%;width:min(24vw,290px)}
+.hero-in{position:relative;z-index:1;padding-bottom:clamp(9rem,23vh,14rem)}
+.hero-strip{position:relative;z-index:1}
+
+/* 2. the mark: keep the dashed rings inside the page, chips clear of the ring */
+.hero-mark{width:min(100%,23rem)}
+.ring-2{inset:-2.7rem}
+.chip-a{top:1%;left:-9%}
+.chip-b{bottom:13%;right:-6%}
+.chip-c{bottom:-3%;left:3%}
+
+/* 3. skills: one tidy wall of pills per group instead of ragged tile rows */
+.tiles{display:flex;flex-wrap:wrap;gap:.5rem}
+.tiles li{flex-direction:row;gap:.55rem;padding:.5rem .95rem .5rem .7rem;border-radius:999px;font-size:.86rem;font-weight:600}
+.tiles img{width:1.25rem;height:1.25rem}
+.skill-group{margin-bottom:1rem}
+
+/* 4. cards: a little depth so the panels are not flat rectangles */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 46%),var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.facts{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 50%),var(--card)}
+.edu{background:linear-gradient(180deg,rgba(255,122,26,.06),rgba(255,255,255,0) 60%),var(--card)}
+
+@media (max-width:760px){
+  .hero-gear{height:9rem;bottom:6.6rem}
+  .hero-gear .gear-hp{left:50%;transform:translateX(-50%);width:min(62vw,240px)}
+  .hero-in{padding-bottom:14rem}
+  .tiles li{font-size:.8rem;padding:.42rem .8rem .42rem .6rem}
+  .tiles img{width:1.1rem;height:1.1rem}
+}
+
+/* 5. project cards: the stills become short recordings that play in the card */
+.proj .shot{position:relative}
+.proj .shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:transparent}
+.proj .shot:hover video{filter:saturate(1.05)}
+
+/* ============================================================
+   6. Motion pass: the page moves, and still feels instant.
+   Every effect here is a transform or opacity, so it stays cheap.
+   ============================================================ */
+
+/* the hero arrives on load */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero h1{animation:rise .85s var(--ease) both .04s}
+.hero-role{animation:rise .85s var(--ease) both .14s}
+.hero-line{animation:rise .85s var(--ease) both .22s}
+.hero-cta{animation:rise .85s var(--ease) both .3s}
+.socials{animation:rise .85s var(--ease) both .38s}
+.hero-mark{animation:rise 1s var(--ease) both .18s}
+.hero-strip{animation:rise .85s var(--ease) both .46s}
+
+/* buttons: a two-colour sweep on hover, and a real press */
+.btn-fill{background-image:linear-gradient(115deg,var(--hot) 0%,var(--hot-soft) 52%,var(--hot) 100%);
+  background-size:230% 100%;background-position:0% 50%;transition:background-position .55s var(--ease),transform .25s var(--ease),box-shadow .3s}
+.btn-fill:hover{background-position:100% 50%}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-fill:active{box-shadow:0 4px 14px -10px var(--hot)}
+
+/* links: the rule draws itself in */
+.links .link{position:relative;text-decoration:none}
+.links .link::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links .link:hover{text-decoration:none}
+.links .link:hover::after{transform:scaleX(1)}
+
+/* the card lifts, and what is inside it leans in a little */
+.proj .shot video{transition:transform .8s var(--ease),filter .4s}
+.proj .card:hover .shot video{transform:scale(1.045)}
+.tiles li:hover img{transform:scale(1.14) rotate(-3deg)}
+.contact:hover .arrow{transform:translate(4px,-4px);color:var(--hot)}
+
+/* the top bar settles once you leave the top of the page */
+.topbar{transition:background .3s var(--ease),box-shadow .35s var(--ease),border-color .3s}
+.topbar.is-stuck{box-shadow:0 14px 34px -26px rgba(0,0,0,.85)}
+
+/* section headings get a rule that grows as they arrive */
+.sec-head h2{position:relative;padding-bottom:.35rem}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:2.6rem;background:var(--hot);
+  transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .1s}
+.sec-head.in h2::after,.sec-head h2.in::after{transform:scaleX(1)}
+
+/* nav links: the rule slides in from the left, and back out to the right */
+.nav a::after{transition:transform .35s var(--ease)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero h1,.hero-role,.hero-line,.hero-cta,.socials,.hero-mark,.hero-strip{animation:none}
+  .btn-fill{background-image:none}
+  .sec-head h2::after{transform:scaleX(1)}
+  .proj .card:hover .shot video,.tiles li:hover img,.contact:hover .arrow{transform:none}
+}
+
+/* ================= THEME MIDNIGHT & ELECTRIC ================= */
+:root{
+  --bg:#070b16; --bg-2:#070b16; --card:#0e1526;
+  --line:#1c2b45; --line-soft:#152238;
+  --text:#eaf1ff; --muted:#94a4c2;
+  --hot:#3b82f6; --hot-soft:#22d3ee; --ink:#04101f;
+}
+body{
+  background:
+    radial-gradient(circle at 82% -8%, #12284d 0, rgba(59,130,246,0) 34rem),
+    radial-gradient(circle at 6% 12%, #0b1c33 0, rgba(59,130,246,0) 26rem),
+    var(--bg);
+  color-scheme:dark;
+}
+.mono-circle{border-color:rgba(59,130,246,.4);background:radial-gradient(circle at 50% 30%,#0d1f3a,#070f1c 70%);
+  box-shadow:0 0 90px -10px rgba(59,130,246,.28),inset 0 0 60px rgba(59,130,246,.06)}
+.initials{text-shadow:0 0 40px rgba(59,130,246,.35)}
+.ring-2{background:repeating-conic-gradient(from 0deg,rgba(59,130,246,.42) 0deg 2.2deg,rgba(59,130,246,0) 2.2deg 7.4deg)}
+.chip{background:rgba(14,21,38,.94);box-shadow:0 10px 24px -18px #000}
+.chip-b{color:var(--hot);border-color:rgba(59,130,246,.45)}
+.hero-glow{background:radial-gradient(circle,rgba(59,130,246,.13),rgba(59,130,246,0) 62%)}
+.proj .shot{background:#0a1220}
+.foot{background:linear-gradient(180deg,rgba(59,130,246,.05),rgba(59,130,246,0) 40%)}
+.ico{border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08)}
+.svc .num{color:rgba(59,130,246,.45)}
+.btn-fill{box-shadow:0 10px 30px -14px rgba(59,130,246,.55)}
+.card:hover{border-color:rgba(59,130,246,.5);box-shadow:0 22px 44px -30px rgba(59,130,246,.5)}
+.socials a:hover,.fs-btn:hover{background:rgba(59,130,246,.09)}
+.tiles li:hover{border-color:rgba(59,130,246,.5)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 46%),var(--card)}
+.facts{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 46%),var(--card)}
+.edu{background:linear-gradient(180deg,rgba(59,130,246,.07),rgba(255,255,255,0) 60%),var(--card)}
+.sl-nav{background:rgba(4,10,20,.7);color:#eaf1ff;border-color:rgba(255,255,255,.2)}
+.topbar{background:rgba(7,11,22,.8)}
+@media (max-width:760px){.nav{background:#0a1220}}
+.hero-gear .gear{filter:hue-rotate(185deg) saturate(.4) brightness(1.05);opacity:.4;mix-blend-mode:normal}
