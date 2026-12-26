@@ -193,24 +193,44 @@
   window.addEventListener("resize", onScroll);
 })();
 
-/* project cards: play each recording only while it is on screen */
+/* project cards: play each recording while it is near the screen, and keep it playing */
 (function () {
   var vids = [].slice.call(document.querySelectorAll(".shot-vid"));
-  if (!vids.length || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
-    return;
-  }
+  if (!vids.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { vids.forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); }); return; }
+
+  var start = function (v) {
+    v.muted = true;
+    if (v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (e) {} }
+    var tries = 0;
+    var go = function () {
+      if (!v.paused) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { if (tries++ < 6) setTimeout(go, 400); });
+    };
+    go();
+    v.addEventListener("canplay", go, { once: true });
+  };
+
+  if (!("IntersectionObserver" in window)) { vids.forEach(start); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      } else { v.pause(); }
+      if (e.isIntersecting) { start(e.target); } else { e.target.pause(); }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.2, rootMargin: "250px 0px" });
   vids.forEach(function (v) { io.observe(v); });
+
+  /* some browsers hold autoplay until the first touch: resume whatever is on screen then */
+  var nudge = function () {
+    vids.forEach(function (v) {
+      var r = v.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) start(v);
+    });
+  };
+  ["pointerdown", "touchstart", "scroll"].forEach(function (ev) {
+    window.addEventListener(ev, nudge, { passive: true, once: ev !== "scroll" });
+  });
 })();
 
 /* the hero gear drifts a little slower than the page */
