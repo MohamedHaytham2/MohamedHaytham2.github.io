@@ -36,8 +36,8 @@
 
 
   .work{position:relative;background:var(--ink)}
-  .work-stage{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;
-    padding:clamp(1.4rem,3.4vh,2.4rem) 0 1.8rem;overflow:hidden}
+  .work-stage{display:flex;flex-direction:column;gap:1.2rem;
+    padding:clamp(6.5rem,14vh,9rem) 0 2.2rem}
   .work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
   .work-kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
   .work-kicker span{color:var(--verm);font-weight:700;margin-right:.5rem}
@@ -49,12 +49,25 @@
   .work-hint i{width:26px;height:1px;background:var(--verm);display:inline-block;animation:slide 1.8s ease-in-out infinite}
   @keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 
-  .work-viewport{position:relative;overflow:visible}
-  .work-track{display:flex;gap:clamp(1.2rem,2.2vw,2.2rem);padding-inline:var(--pad);will-change:transform}
-  .wcard{flex:0 0 auto;width:clamp(268px,33vw,452px)}
-  .wcard-media{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#161616;
+  .work-viewport{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+    scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(242,240,228,.38) transparent}
+  .work-viewport::-webkit-scrollbar{height:6px}
+  .work-viewport::-webkit-scrollbar-track{background:rgba(242,240,228,.09);border-radius:999px;margin-inline:var(--pad)}
+  .work-viewport::-webkit-scrollbar-thumb{background:rgba(242,240,228,.38);border-radius:999px}
+  .work-track{display:flex;gap:clamp(1.2rem,2.2vw,2.2rem);padding-inline:var(--pad);width:max-content}
+  .wcard{flex:0 0 auto;width:clamp(268px,33vw,452px);scroll-snap-align:start;
+    opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+  .wcard.in{opacity:1;transform:none}
+  .work-arrows{display:flex;gap:.5rem;margin-left:.4rem}
+  .work-arrows button{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--cream);font-size:1rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center}
+  .work-arrows button:hover{border-color:var(--verm);color:var(--verm)}
+  .work-arrows button:disabled{opacity:.35;cursor:default}
+  .wcard-media{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111114;
     border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
-  .wcard-media img,.wcard-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wcard-media img,.wcard-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .wcard-media img{transition:opacity .6s ease}
   .wcard-media video{opacity:0;transition:opacity .6s ease}
   .wcard-media.is-playing video{opacity:1}
@@ -80,16 +93,17 @@
   .work-progress i{display:block;height:100%;width:0;background:var(--verm)}
 
   @media (max-width:820px){
-    .work-stage{height:auto;padding:3rem 0}
-    .work-track{flex-direction:column;transform:none!important}
-    .wcard{width:100%}
+    .work-stage{padding:3rem 0}
+    .work-viewport{overflow-x:visible;scroll-snap-type:none}
+    .work-track{flex-direction:column;width:auto}
+    .wcard{width:100%;opacity:1;transform:none}
     .work-progress,.work-side{display:none}
     .wcard-desc{-webkit-line-clamp:unset;overflow:visible}
   }
   @media (prefers-reduced-motion: reduce){
-    .work-stage{height:auto;padding:3rem 0}
-    .work-track{flex-direction:column;transform:none!important}
-    .wcard{width:100%}
+    .work-stage{padding:3rem 0}
+    .work-track{flex-direction:column;width:auto}
+    .wcard{width:100%;opacity:1;transform:none;transition:none}
     .work-progress,.work-side{display:none}
     .wcard-desc{-webkit-line-clamp:unset;overflow:visible}
     .wcard-media video{display:none}
@@ -228,11 +242,15 @@
         <div class="work-head wrap">
           <div>
             <p class="work-kicker"><span>02</span>Selected work</p>
-            <h2 class="work-title">Projects<em>08</em></h2>
+            <h2 class="work-title">Projects<em>13</em></h2>
           </div>
           <div class="work-side">
-            <span class="work-hint">Scroll <i></i></span>
-            <span><b id="wcount">01</b> / 08</span>
+            <span class="work-hint">Scroll sideways <i></i></span>
+            <span><b id="wcount">01</b> / 13</span>
+            <span class="work-arrows">
+              <button type="button" id="wprev" aria-label="Previous projects">‹</button>
+              <button type="button" id="wnext" aria-label="Next projects">›</button>
+            </span>
           </div>
         </div>
         <div class="work-viewport">
@@ -327,6 +345,81 @@
           <div class="links"><a class="link" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/radar-presentation" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
         </div>
       </article>
+      <article class="wcard" style="--accent:#C8862A" data-len="0:18">
+        <div class="wcard-media">
+          <img src="assets/previews/machine-watch-card.jpg" alt="The machine-watch dashboard on screen: the sensor panel, the probability, and the list of the highest-risk readings" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/machine-watch-card.jpg" src="assets/motion/machine-watch.mp4?v=1" aria-label="Screen recording of Machine Watch"></video>
+          <span class="wcard-time">0:18</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">07</span>
+          <h3>Machine Watch</h3>
+          <p class="wcard-cat">Model dashboard</p>
+          <p class="wcard-desc">An Arabic dashboard that reads a machine's sensor values and gives the probability it fails before it stops, with the reading that moved the number. Trained on 10,000 AI4I 2020 readings: 0.873 average precision and 0.982 ROC AUC on data it never saw, and 74 of the 85 failures caught at the chosen threshold.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>Arabic RTL</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/machine-watch" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C9F55A" data-len="0:15">
+        <div class="wcard-media">
+          <img src="assets/previews/stay-churn-card.jpg" alt="The churn page on screen: the monthly revenue at risk, the customer editor, and the riskiest customers" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/stay-churn-card.jpg" src="assets/motion/stay-churn.mp4?v=1" aria-label="Screen recording of Stay, the churn page"></video>
+          <span class="wcard-time">0:15</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">08</span>
+          <h3>Stay</h3>
+          <p class="wcard-cat">Churn model</p>
+          <p class="wcard-desc">A churn page that puts money on the risk instead of a bare probability: 14,088 EGP of monthly revenue sitting in the riskiest 10% of held-out customers, with a live customer editor, the reasons behind each score, and the twelve highest-risk customers with what actually happened to them. 0.643 average precision, 2.79x lift in the top decile.</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Arabic RTL</li><li>Flask</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/customer-churn" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#1E6F5C" data-len="0:14">
+        <div class="wcard-media">
+          <img src="assets/previews/watt-card.jpg" alt="The Watt card on screen: 109 flagged hours over a full year, with a 24-hour consumption curve, the forecast line and the peak hour called out" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/watt-card.jpg" src="assets/motion/watt.mp4?v=1" aria-label="Screen recording of Watt, the load forecast page"></video>
+          <span class="wcard-time">0:14</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">09</span>
+          <h3>Watt</h3>
+          <p class="wcard-cat">Load forecast</p>
+          <p class="wcard-desc">An Arabic page that forecasts a home's electricity draw an hour ahead and flags the hours that ran far over it: 109 hours across a held-out year, 201 kWh of that avoidable, and the forecast 43% closer than the same-hour-last-week baseline (0.339 kW mean error against 0.599). Trained on UCI's minute-by-minute household readings, with the flagged hour and the reason it fired shown next to a real 24-hour curve.</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Arabic RTL</li><li>Time series</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/watt" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#7A2A2A" data-len="0:09">
+        <div class="wcard-media">
+          <img src="assets/previews/library-desk-card.jpg" alt="The Raff card on screen: 2,200 times faster, the shelf of book spines, and the table of measured search times" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/library-desk-card.jpg" src="assets/motion/library-desk.mp4?v=1" aria-label="Screen recording of Raff, the library desk"></video>
+          <span class="wcard-time">0:09</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">10</span>
+          <h3>Raff</h3>
+          <p class="wcard-cat">Data structures</p>
+          <p class="wcard-desc">An Arabic library desk for 100,000 book records: a search box that answers as you type through a sorted index and bisect, an exact lookup that folds Arabic spelling variants, a first-in-first-out hold queue per book, and a panel that runs the same queries through the index and through a plain scan of the shelf. A search that finds nothing takes 2.5 microseconds against 5,580.8 for the scan, about 2,200 times faster; a search that finds something is 5.7 against 29.1. Python standard library only, 11 tests.</p>
+          <ul class="tags"><li>Python</li><li>Standard library</li><li>Arabic RTL</li><li>bisect</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/library-desk" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C0763C" data-len="0:09">
+        <div class="wcard-media">
+          <img src="assets/previews/layla-hotel-card.jpg" alt="The Layla card on screen: 24 guests on one night, the rows of dots for each path, and zero nights sold twice" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/layla-hotel-card.jpg" src="assets/motion/layla-hotel.mp4?v=1" aria-label="Screen recording of Layla, the hotel desk"></video>
+          <span class="wcard-time">0:09</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">11</span>
+          <h3>Layla</h3>
+          <p class="wcard-cat">Booking write path</p>
+          <p class="wcard-desc">An Arabic hotel desk where the room-night is a primary key, so the database itself refuses the second guest. A button sends 30 guests at the same room-night at the same moment through both the check-then-insert version and the correct one: 24 of them take the room on the first path and one on the second, with zero nights sold twice. Standard library only, six tests including a 30-thread race.</p>
+          <ul class="tags"><li>Python</li><li>sqlite3</li><li>Threads</li><li>Arabic RTL</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/hotel-desk" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
       <article class="wcard" style="--accent:#9B2C3A" data-len="0:28">
         <div class="wcard-media">
           <img src="assets/previews/student-system-card.jpg" alt="The student records app on screen: the login, the dashboard with its totals, the student directory, the add-student form and the history log" loading="lazy" width="1440" height="810">
@@ -334,7 +427,7 @@
           <span class="wcard-time">0:28</span>
         </div>
         <div class="wcard-meta">
-          <span class="wcard-idx">07</span>
+          <span class="wcard-idx">12</span>
           <h3>Student Management System</h3>
           <p class="wcard-cat">Desktop app</p>
           <p class="wcard-desc">A desktop app in C# with Windows Forms for a university's student records: a login, a dashboard with totals for total, active, waiting and graduated students, a student directory with search, add, edit, delete and export to CSV, a waiting list, a sort view, a history log of what was done, and reports by department.</p>
@@ -349,7 +442,7 @@
           <span class="wcard-time">0:05</span>
         </div>
         <div class="wcard-meta">
-          <span class="wcard-idx">08</span>
+          <span class="wcard-idx">13</span>
           <h3>Jamar</h3>
           <p class="wcard-cat">Restaurant</p>
           <p class="wcard-desc">A wood-fired restaurant site for a grill house: a sticky nav, a hero slider, a menu with category filters, an item sheet with quantity, and a cart that keeps a running total. Delivery and table-reservation forms are demo-only. English, responsive, and comfortable on a phone.</p>
@@ -525,45 +618,46 @@
   }, { rootMargin: '0px 300px' });
   document.querySelectorAll('.wcard video').forEach(function (v) { io.observe(v); });
 
-  if (reduce || !window.gsap || window.innerWidth <= 820) return;
+  var viewport = document.querySelector('.work-viewport');
+  var prev = document.getElementById('wprev');
+  var next = document.getElementById('wnext');
 
-  gsap.registerPlugin(ScrollTrigger);
-  var pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 40;
-  var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth + pad); };
-
-  var tween = gsap.to(track, {
-    x: function () { return -distance(); },
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.work-stage',
-      start: 'top top',
-      end: function () { return '+=' + (distance() + window.innerHeight * 0.6); },
-      pin: true,
-      scrub: 0.7,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onUpdate: function (self) {
-        bar.style.width = (self.progress * 100).toFixed(1) + '%';
-        var idx = Math.min(cards.length, Math.max(1, Math.round(self.progress * (cards.length - 1)) + 1));
-        counter.textContent = String(idx).padStart(2, '0');
-      }
-    }
+  // cards rise in as they enter view: an observer, not a scrubbed timeline
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+  cards.forEach(function (card) {
+    if (reduce) { card.classList.add('in'); return; }
+    reveal.observe(card);
   });
 
-  cards.forEach(function (card, i) {
-    var media = card.querySelector('.wcard-media');
-    gsap.fromTo(media, { xPercent: 7, scale: 1.09 }, {
-      xPercent: -7, scale: 1.01, ease: 'none',
-      scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true }
-    });
-    if (i === 0) return;
-    gsap.from(card.querySelectorAll('.wcard-meta > *'), {
-      y: 26, opacity: 0, duration: .55, stagger: .06, ease: 'power3.out',
-      scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 85%', toggleActions: 'play none none reverse' }
-    });
-  });
+  function cardStep() {
+    if (!cards.length) return 0;
+    if (cards[1]) return cards[1].offsetLeft - cards[0].offsetLeft;
+    return cards[0].offsetWidth;
+  }
 
-  ScrollTrigger.refresh();
+  function sync() {
+    if (!viewport) return;
+    var max = viewport.scrollWidth - viewport.clientWidth;
+    var p = max > 0 ? viewport.scrollLeft / max : 0;
+    if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+    var step = cardStep() || 1;
+    var idx = Math.min(cards.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1));
+    if (counter) counter.textContent = String(idx).padStart(2, '0');
+    if (prev) prev.disabled = viewport.scrollLeft <= 4;
+    if (next) next.disabled = viewport.scrollLeft >= max - 4;
+  }
+
+  if (viewport) {
+    viewport.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+  if (prev) prev.addEventListener('click', function () { viewport.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { viewport.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
 })();
 </script>
 </body>
