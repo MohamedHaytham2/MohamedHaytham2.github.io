@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mohamed Haytham — Front-End Developer</title>
+<meta name="description" content="Mohamed Haytham, Computer Science and Engineering student at New Mansoura University and front-end developer. I build responsive interfaces with React.js, Vite and Tailwind CSS." />
+<meta property="og:title" content="Mohamed Haytham — Front-End Developer" />
+<meta property="og:description" content="Computer Science and Engineering student and front-end developer. React.js, JavaScript, Vite, Tailwind CSS." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mohamedhaytham2.github.io/" />
+<meta property="og:image" content="https://mohamedhaytham2.github.io/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mohamed Haytham — Front-End Developer" />
+<meta name="twitter:description" content="Computer Science and Engineering student and front-end developer. React.js, JavaScript, Vite, Tailwind CSS." />
+<meta name="twitter:image" content="https://mohamedhaytham2.github.io/og-image.jpg" />
+<meta name="theme-color" content="#101010" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/styles.css?v=37" />
+<script>
+(function(){
+  try{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var d=document.documentElement;
+    d.classList.add("intro-on"); d.classList.add("intro-lock");
+  }catch(e){}
+})();
+</script>
+<style>
+
+
+  .work{position:relative;background:var(--ink)}
+  .work-stage{display:flex;flex-direction:column;gap:1.2rem;
+    padding:clamp(6.5rem,14vh,9rem) 0 2.2rem}
+  .work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  .work-kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2)}
+  .work-kicker span{color:var(--verm);font-weight:700;margin-right:.5rem}
+  .work-title{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1;letter-spacing:-.03em;font-weight:800}
+  .work-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--verm);margin-left:.3em}
+  .work-side{display:flex;align-items:center;gap:1rem;color:var(--muted-2);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  .work-side b{color:var(--cream);font-weight:700}
+  .work-hint{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted)}
+  .work-hint i{width:26px;height:1px;background:var(--verm);display:inline-block;animation:slide 1.8s ease-in-out infinite}
+  @keyframes slide{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+  .work-viewport{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;cursor:grab;
+    scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:rgba(242,240,228,.38) transparent}
+  .work-viewport.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .work-viewport.dragging *{user-select:none}
+  .work-viewport::-webkit-scrollbar{height:6px}
+  .work-viewport::-webkit-scrollbar-track{background:rgba(242,240,228,.09);border-radius:999px;margin-inline:var(--pad)}
+  .work-viewport::-webkit-scrollbar-thumb{background:rgba(242,240,228,.38);border-radius:999px}
+  .work-track{display:flex;gap:clamp(1.2rem,2.2vw,2.2rem);padding-inline:var(--pad);width:max-content}
+  .wcard{flex:0 0 auto;width:clamp(268px,33vw,452px);scroll-snap-align:start;
+    opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+  .wcard.in{opacity:1;transform:none}
+  .work-arrows{display:flex;gap:.5rem;margin-left:.4rem}
+  .work-arrows button{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--cream);font-size:1rem;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center}
+  .work-arrows button:hover{border-color:var(--verm);color:var(--verm)}
+  .work-arrows button:disabled{opacity:.35;cursor:default}
+  .wcard-media{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111114;
+    border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+  .wcard-media img,.wcard-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .wcard-media img{transition:opacity .6s ease}
+  .wcard-media video{opacity:0;transition:opacity .6s ease}
+  .wcard-media.is-playing video{opacity:1}
+  .wcard-media.is-playing img{opacity:0}
+  .wcard-media::after{content:"";position:absolute;inset:0;border-radius:18px;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+  .wcard-time{position:absolute;left:12px;bottom:12px;font-size:.7rem;letter-spacing:.12em;
+    padding:.3rem .6rem;border-radius:999px;background:rgba(16,16,16,.72);backdrop-filter:blur(6px)}
+  .wcard-meta{padding-top:1rem;display:grid;gap:.42rem}
+  .wcard-idx{font-size:.72rem;letter-spacing:.2em;font-weight:700;color:var(--accent)}
+  .wcard h3{font-size:clamp(1.25rem,2.1vw,1.8rem);letter-spacing:-.02em;line-height:1.15}
+  .wcard-cat{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
+  .wcard-desc{color:var(--muted);font-size:.88rem;line-height:1.65;display:-webkit-box;
+    -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .wcard .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+  .wcard .tags li{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem}
+  .wcard .links{display:flex;gap:1rem;margin-top:.35rem}
+  .wcard .links .link{font-size:.8rem;font-weight:700;border-bottom:1px solid rgba(242,240,228,.28);padding-bottom:.08rem}
+  .wcard .links .link.dim{font-weight:400;color:var(--muted)}
+
+  .work-progress{position:relative;margin:1.2rem var(--pad) 0;height:2px;background:var(--line)}
+  .work-progress i{display:block;height:100%;width:0;background:var(--verm)}
+
+  @media (max-width:820px){
+    .work-stage{padding:3rem 0}
+    .work-viewport{overflow-x:visible;scroll-snap-type:none}
+    .work-track{flex-direction:column;width:auto}
+    .wcard{width:100%;opacity:1;transform:none}
+    .work-progress,.work-side{display:none}
+    .wcard-desc{-webkit-line-clamp:unset;overflow:visible}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .work-stage{padding:3rem 0}
+    .work-track{flex-direction:column;width:auto}
+    .wcard{width:100%;opacity:1;transform:none;transition:none}
+    .work-progress,.work-side{display:none}
+    .wcard-desc{-webkit-line-clamp:unset;overflow:visible}
+    .wcard-media video{display:none}
+    .wcard-media img{opacity:1!important}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <span class="ring ring-in" aria-hidden="true"></span>
+    <span class="ring ring-out" aria-hidden="true"></span>
+    <span class="intro-mono">MH<i aria-hidden="true">.</i></span>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById("intro");
+  var on=document.documentElement.classList.contains("intro-on");
+  if(!el) return;
+  if(!on){ el.parentNode.removeChild(el); return; }
+  var done=false;
+  var finish=function(){
+    if(done) return; done=true;
+    el.classList.add("is-out");
+    document.documentElement.classList.remove("intro-lock");
+    document.body.classList.add("loaded");
+    window.setTimeout(function(){
+      if(el.parentNode) el.parentNode.removeChild(el);
+      document.documentElement.classList.remove("intro-on");
+    },700);
+  };
+  window.setTimeout(finish,2200);
+  window.setTimeout(function(){ if(!done) finish(); },3200);
+})();
+</script>
+
+<a class="skip" href="#about">Skip to content</a>
+<div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#home" aria-label="Mohamed Haytham, home">MH<span aria-hidden="true">.</span></a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="fs-btn" id="fsToggle" type="button" aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" /></svg>
+    </button>
+    <a class="pill pill-sm topbar-cta" href="mailto:mohamed.haitham2077@gmail.com">Get in touch</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><i aria-hidden="true"></i>Hi, I'm</p>
+        <h1>Mohamed <em>Haytham</em></h1>
+        <p class="hero-role">Front-End Developer <span class="sep" aria-hidden="true">/</span> React.js</p>
+        <p class="hero-line">Computer Science and Engineering student at New Mansoura University, building responsive interfaces with React.js, Vite and Tailwind CSS.</p>
+        <div class="hero-cta">
+          <a class="pill" href="mailto:mohamed.haitham2077@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="link-plain" href="#projects">See my work <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="portrait" role="img" aria-label="Portrait of Mohamed Haytham">
+          <svg class="arch-line" viewBox="0 0 420 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M26 548 H394 A14 14 0 0 0 408 534 V210 A198 198 0 0 0 12 210 V534 A14 14 0 0 0 26 548 Z" vector-effect="non-scaling-stroke" />
+          </svg>
+          <span class="mono">MH<i aria-hidden="true">.</i></span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap hero-foot">
+      <ul class="hero-strip">
+        <li>Computer Science and Engineering</li>
+        <li>Front-end developer</li>
+        <li>New Mansoura University</li>
+      </ul>
+      <ul class="hero-socials" aria-label="Profiles">
+        <li><a href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span>01</span> About</p>
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm a <strong>Computer Science and Engineering student</strong> at New Mansoura University in Egypt and a <strong>front-end developer</strong>. I build responsive interfaces with React.js, JavaScript, Vite and Tailwind CSS, and I care about clean UI and UX on every screen size.</p>
+          <p>I'm working my way toward full-stack, starting with Node.js, and every project that is hosted has a live demo so it can be opened and tried.</p>
+        </div>
+        <div class="facts reveal" aria-label="At a glance">
+          <p class="facts-t">At a glance</p>
+          <dl>
+            <div><dt>Role</dt><dd>Front-End Developer</dd></div>
+            <div><dt>Focus</dt><dd>React.js · Vite · Tailwind CSS</dd></div>
+            <div><dt>Learning</dt><dd>Node.js · full-stack</dd></div>
+            <div><dt>Studying</dt><dd>Computer Science and Engineering</dd></div>
+            <div><dt>Based in</dt><dd>Egypt</dd></div>
+          </dl>
+          <dl class="edu-rows">
+            <div><dt>Now</dt><dd>Computer Science and Engineering, New Mansoura University, Egypt</dd></div>
+            <div><dt>Field training</dt><dd>FT-WEB-101 — Web development track</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="work" id="projects">
+      <div class="work-stage">
+        <div class="work-head wrap">
+          <div>
+            <p class="work-kicker"><span>02</span>Selected work</p>
+            <h2 class="work-title">Projects<em>14</em></h2>
+          </div>
+          <div class="work-side">
+            <span class="work-hint">Scroll sideways <i></i></span>
+            <span><b id="wcount">01</b> / 14</span>
+            <span class="work-arrows">
+              <button type="button" id="wprev" aria-label="Previous projects">‹</button>
+              <button type="button" id="wnext" aria-label="Next projects">›</button>
+            </span>
+          </div>
+        </div>
+        <div class="work-viewport">
+          <div class="work-track">
+      <article class="wcard" style="--accent:#C4643A" data-len="0:15">
+        <div class="wcard-media">
+          <img src="assets/previews/kotobi-tour.jpg" alt="Kotobi on screen: the Arabic login, then the book grid with the search and a book page" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/kotobi-tour.jpg" src="assets/motion/kotobi-tour.mp4?v=2" aria-label="Screen recording of Kotobi"></video>
+          <span class="wcard-time">0:15</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">01</span>
+          <h3>Kotobi</h3>
+          <p class="wcard-cat">Books</p>
+          <p class="wcard-desc">A bookstore built with PHP and MySQL: a right-to-left Arabic storefront with search by book name or author and a category filter, book cards with the price in EGP and buy or borrow buttons, and an admin side that approves or rejects purchase and borrow requests, tracks due dates, and adds or edits the books.</p>
+          <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>RTL</li></ul>
+          
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#0E9F8A" data-len="0:19">
+        <div class="wcard-media">
+          <img src="assets/previews/caremate-app.jpg" alt="CareMate on screen: the welcome screen, the dashboard with daily reminders, and the medications list" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/caremate-app.jpg" src="assets/motion/caremate-app.mp4?v=2" aria-label="Screen recording of CareMate"></video>
+          <span class="wcard-time">0:19</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">02</span>
+          <h3>CareMate</h3>
+          <p class="wcard-cat">Health</p>
+          <p class="wcard-desc">A health app with real accounts: sign up, log in, and your records come back on any device. Medications, appointments, blood pressure and sugar readings, plus an SOS button. Bilingual with a right-to-left layout, spoken replies, and an assistant behind a small Node server.</p>
+          <ul class="tags"><li>React.js</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js</li><li>PWA</li></ul>
+          <div class="links"><a class="link" href="https://caremate-eight.vercel.app" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/caremate" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#4B4ACF" data-len="0:18">
+        <div class="wcard-media">
+          <img src="assets/previews/symptom-checker.jpg" alt="The symptom checker on screen: the Arabic patient card, the symptom list with ticks, and three ranked conditions with their score bars" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/symptom-checker.jpg" src="assets/motion/symptom-checker.mp4?v=3" aria-label="Screen recording of Symptom Checker"></video>
+          <span class="wcard-time">0:18</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">03</span>
+          <h3>Symptom Checker</h3>
+          <p class="wcard-cat">Health · Desktop</p>
+          <p class="wcard-desc">A desktop app in Python and PySide6, right-to-left Arabic, that ranks likely conditions from the symptoms you tick. Forty-nine symptoms to twenty-two conditions through a hand-written scoring rule you can read line by line, a red-flag warning that fires on its own for emergencies, twenty unit tests, and an evaluation on twenty-two written cases where the right condition comes first 90.9% of the time and in the top three every time.</p>
+          <ul class="tags"><li>Python</li><li>PySide6</li><li>RTL</li><li>Cairo</li><li>unittest</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/symptom-checker" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/symptom-checker/blob/main/demo.mp4" target="_blank" rel="noopener">Full video &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C09A63" data-len="0:05">
+        <div class="wcard-media">
+          <img src="assets/previews/nawa-shop.jpg" alt="The furniture shop on screen: the hero collection, the Aurelia sofa and the product grid" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/nawa-shop.jpg" src="assets/motion/nawa-shop.mp4?v=2" aria-label="Screen recording of Nawa"></video>
+          <span class="wcard-time">0:05</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">04</span>
+          <h3>Nawa</h3>
+          <p class="wcard-cat">Furniture</p>
+          <p class="wcard-desc">A furniture and interiors shop for a small oak workshop: a hero collection, a product grid with category filters, a quick-look panel, a bag counter, a craft section, a sale countdown, a newsletter form and a contact form. English, responsive, and comfortable on a phone.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
+          <div class="links"><a class="link" href="https://mohamedhaytham2.github.io/miras-furniture/" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/miras-furniture" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#5B7CFA" data-len="0:05">
+        <div class="wcard-media">
+          <img src="assets/previews/profile-juma.jpg" alt="The profile page on screen: the hero with the name, then the interest cards and the contact form" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/profile-juma.jpg" src="assets/motion/profile-juma.mp4?v=2" aria-label="Screen recording of Profile Page"></video>
+          <span class="wcard-time">0:05</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">05</span>
+          <h3>Profile Page</h3>
+          <p class="wcard-cat">Field training</p>
+          <p class="wcard-desc">Field-training task one: a one-page personal profile with a nav bar, a hero, interest cards that lift on hover, a contact form, and a light and dark theme toggle.</p>
+          <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Theme toggle</li></ul>
+          <div class="links"><a class="link" href="https://mohamedhaytham2.github.io/FT-WEB-101-Task1-225112465/" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/FT-WEB-101-Task1-225112465" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#3ECF6B" data-len="0:04">
+        <div class="wcard-media">
+          <img src="assets/previews/radar-presentation.jpg" alt="The radar deck on screen: the animated radar hero, then the slide from sensors to the display" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/radar-presentation.jpg" src="assets/motion/radar-trim.mp4" aria-label="Screen recording of Ultrasonic Radar"></video>
+          <span class="wcard-time">0:04</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">06</span>
+          <h3>Ultrasonic Radar</h3>
+          <p class="wcard-cat">Hardware</p>
+          <p class="wcard-desc">An interactive slide deck for an Arduino and Processing radar project: animated slides, the pipeline from the sensor to the display, and the wiring. Plain HTML, CSS and JavaScript on GitHub Pages.</p>
+          <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Arduino</li><li>Processing</li></ul>
+          <div class="links"><a class="link" href="https://mohamedhaytham2.github.io/radar-presentation/" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/radar-presentation" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C8862A" data-len="0:18">
+        <div class="wcard-media">
+          <img src="assets/previews/machine-watch-card.jpg" alt="The machine-watch dashboard on screen: the sensor panel, the probability, and the list of the highest-risk readings" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/machine-watch-card.jpg" src="assets/motion/machine-watch.mp4?v=2" aria-label="Screen recording of Machine Watch"></video>
+          <span class="wcard-time">0:16</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">07</span>
+          <h3>Machine Watch</h3>
+          <p class="wcard-cat">Model dashboard</p>
+          <p class="wcard-desc">An Arabic dashboard that reads a machine's sensor values and gives the probability it fails before it stops, with the reading that moved the number. Trained on 10,000 AI4I 2020 readings: 0.873 average precision and 0.982 ROC AUC on data it never saw, and 74 of the 85 failures caught at the chosen threshold.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>scikit-learn</li><li>Arabic RTL</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/machine-watch" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C9F55A" data-len="0:15">
+        <div class="wcard-media">
+          <img src="assets/previews/stay-churn-card.jpg" alt="The churn page on screen: the monthly revenue at risk, the customer editor, and the riskiest customers" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/stay-churn-card.jpg" src="assets/motion/stay-churn.mp4?v=2" aria-label="Screen recording of Stay, the churn page"></video>
+          <span class="wcard-time">0:11</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">08</span>
+          <h3>Stay</h3>
+          <p class="wcard-cat">Churn model</p>
+          <p class="wcard-desc">A churn page that puts money on the risk instead of a bare probability: 14,088 EGP of monthly revenue sitting in the riskiest 10% of held-out customers, with a live customer editor, the reasons behind each score, and the twelve highest-risk customers with what actually happened to them. 0.643 average precision, 2.79x lift in the top decile.</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Arabic RTL</li><li>Flask</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/customer-churn" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#9B2C3A" data-len="0:28">
+        <div class="wcard-media">
+          <img src="assets/previews/student-system-card.jpg" alt="The student records app on screen: the login, the dashboard with its totals, the student directory, the add-student form and the history log" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/student-system-card.jpg" src="assets/motion/student-system.mp4?v=2" aria-label="Screen recording of Student Management System"></video>
+          <span class="wcard-time">0:28</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">09</span>
+          <h3>Student Management System</h3>
+          <p class="wcard-cat">Desktop app</p>
+          <p class="wcard-desc">A desktop app in C# with Windows Forms for a university's student records: a login, a dashboard with totals for total, active, waiting and graduated students, a student directory with search, add, edit, delete and export to CSV, a waiting list, a sort view, a history log of what was done, and reports by department.</p>
+          <ul class="tags"><li>C#</li><li>WinForms</li><li>.NET</li><li>Visual Studio</li><li>CSV export</li></ul>
+          
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#D2451E" data-len="0:05">
+        <div class="wcard-media">
+          <img src="assets/previews/jamar-food.jpg" alt="The restaurant site on screen: the hero, the signature pizza and the menu grid" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/jamar-food.jpg" src="assets/motion/jamar-food.mp4?v=2" aria-label="Screen recording of Jamar"></video>
+          <span class="wcard-time">0:05</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">10</span>
+          <h3>Jamar</h3>
+          <p class="wcard-cat">Restaurant</p>
+          <p class="wcard-desc">A wood-fired restaurant site for a grill house: a sticky nav, a hero slider, a menu with category filters, an item sheet with quantity, and a cart that keeps a running total. Delivery and table-reservation forms are demo-only. English, responsive, and comfortable on a phone.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive</li></ul>
+          <div class="links"><a class="link" href="https://mohamedhaytham2.github.io/jamar-restaurant/" target="_blank" rel="noopener">Live demo &#8599; <span aria-hidden="true">&#8599;</span></a><a class="link dim" href="https://github.com/MohamedHaytham2/jamar-restaurant" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#1E6F5C" data-len="0:13">
+        <div class="wcard-media">
+          <img src="assets/previews/watt-card.jpg" alt="The Watt card on screen: 109 flagged hours over a full year, a 24-hour consumption curve against its forecast, and the flagged hours listed with their reasons" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/watt-card.jpg" src="assets/motion/watt.mp4?v=2" aria-label="Screen recording of Watt, the load forecast page"></video>
+          <span class="wcard-time">0:13</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">11</span>
+          <h3>Watt</h3>
+          <p class="wcard-cat">Load forecast</p>
+          <p class="wcard-desc">A page that forecasts a home&#8217;s electricity draw an hour ahead and flags the hours that ran far over it: 109 hours across a held-out year, 201.4 kWh of that avoidable, and the forecast 43.4% closer than the same-hour-last-week baseline (0.339 kW mean error against 0.599). Trained on UCI&#8217;s minute-by-minute household readings, with every flagged hour and the reason it fired in a sentence underneath. English by default, Arabic one tap away.</p>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>EN / AR</li><li>Time series</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/watt" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#7A2A2A" data-len="0:10">
+        <div class="wcard-media">
+          <img src="assets/previews/library-desk-card-en.jpg" alt="The Raff card on screen: the library desk running, with the measured index-against-shelf bars and a ledger of 5.7 microseconds against 2,232 times faster on a miss" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/library-desk-card-en.jpg" src="assets/motion/library-desk-en.mp4?v=1" aria-label="Screen recording of Raff, the library desk"></video>
+          <span class="wcard-time">0:10</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">12</span>
+          <h3>Raff</h3>
+          <p class="wcard-cat">Data structures</p>
+          <p class="wcard-desc">A borrowing desk over 100,000 titles: a sorted prefix index answers as you type, a hold puts the book in that book&#8217;s queue, and the page shows its own benchmark beside the results. 5.7 microseconds for an index hit against 29.1 over the whole shelf, and 2,232x faster when the title is not there at all. Pure Python standard library, no framework. English by default, Arabic one tap away.</p>
+          <ul class="tags"><li>Python</li><li>Prefix index</li><li>EN / AR</li><li>Benchmarked</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/library-desk" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#C0763C" data-len="0:10">
+        <div class="wcard-media">
+          <img src="assets/previews/layla-card-en.jpg" alt="The Layla card on screen: 24 guests on the same nights against 1 with the constraint, beside the running desk and its room grid" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/layla-card-en.jpg" src="assets/motion/layla-desk-en.mp4?v=1" aria-label="Screen recording of Layla, the front desk"></video>
+          <span class="wcard-time">0:10</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">13</span>
+          <h3>Layla</h3>
+          <p class="wcard-cat">Booking write path</p>
+          <p class="wcard-desc">A hotel front desk where the booking is the interesting part: thirty threads book the same room at the same instant, and the page shows what happens when the check and the write are two separate steps (24 of 30 guests get the same nights) against a database constraint on the night itself (29 of 30 refused, the room sold once). Real rooms, real dates, real prices. English by default, Arabic one tap away.</p>
+          <ul class="tags"><li>Python</li><li>SQLite</li><li>Concurrency</li><li>EN / AR</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/hotel-desk" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+      <article class="wcard" style="--accent:#5B3FA8" data-len="0:08">
+        <div class="wcard-media">
+          <img src="assets/previews/masar-card-en.jpg" alt="The Masar card on screen: 95.8% top-1 over hand-written profiles, beside the page ranking roles against picked skills" loading="lazy" width="1440" height="810">
+          <video muted loop playsinline preload="none" poster="assets/previews/masar-card-en.jpg" src="assets/motion/masar-en.mp4?v=1" aria-label="Screen recording of Masar, the career path page"></video>
+          <span class="wcard-time">0:08</span>
+        </div>
+        <div class="wcard-meta">
+          <span class="wcard-idx">14</span>
+          <h3>Masar</h3>
+          <p class="wcard-cat">Career path</p>
+          <p class="wcard-desc">Pick the skills you already have and the page scores fourteen roles against them, then names the two or three things each role still wants. The score is 0.65 &times; cosine similarity plus 0.35 &times; how much of the role&#8217;s core you cover, so a broad skill set cannot outrank a precise one. 95.8% top-1 over a hand-written set of 24 profiles, 100% in the top three, and no packages or model download. English by default, Arabic one tap away.</p>
+          <ul class="tags"><li>Python</li><li>Cosine ranking</li><li>EN / AR</li><li>No dependencies</li></ul>
+          <div class="links"><a class="link" href="https://github.com/MohamedHaytham2/career-path" target="_blank" rel="noopener">Source &#8599; <span aria-hidden="true">&#8599;</span></a></div>
+        </div>
+      </article>
+    </div>
+        <div class="work-progress"><i></i></div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span>03</span> Services</p>
+        <h2>What I do</h2>
+      </div>
+      <ul class="rows">
+        <li class="row reveal">
+          <span class="row-num" aria-hidden="true">01</span>
+          <div class="row-t"><span class="row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.5 6 3 12l5.5 6M15.5 6 21 12l-5.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span><h3>Front-end development</h3></div>
+          <p class="row-p">Responsive interfaces with React.js, JavaScript, HTML5, CSS3 and Tailwind CSS, built with Vite.</p>
+        </li>
+        <li class="row reveal">
+          <span class="row-num" aria-hidden="true">02</span>
+          <div class="row-t"><span class="row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18M8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span><h3>UI/UX and responsive crafting</h3></div>
+          <p class="row-p">Layouts that hold up from a phone to a desktop: clean spacing, clear type, and a design taken from Figma to code.</p>
+        </li>
+        <li class="row reveal">
+          <span class="row-num" aria-hidden="true">03</span>
+          <div class="row-t"><span class="row-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span><h3>Back-end foundations</h3></div>
+          <p class="row-p">Node.js basics and a small server behind CareMate, on the way to full-stack. Docker for shipping.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker"><span>04</span> Skills</p>
+        <h2>Skills</h2>
+        <p class="sec-sub">The stack I build with.</p>
+      </div>
+      <ul class="srows">
+        <li class="srow reveal">
+          <span class="srow-k">Front-end</span>
+          <ul class="chips"><li><img src="assets/icons/react.svg" width="26" height="26" alt="" loading="lazy" /><span>React.js</span></li><li><img src="assets/icons/js.svg" width="26" height="26" alt="" loading="lazy" /><span>JavaScript</span></li><li><img src="assets/icons/typescript.svg" width="26" height="26" alt="" loading="lazy" /><span>TypeScript</span></li><li><img src="assets/icons/html.svg" width="26" height="26" alt="" loading="lazy" /><span>HTML5</span></li><li><img src="assets/icons/css.svg" width="26" height="26" alt="" loading="lazy" /><span>CSS3</span></li><li><img src="assets/icons/tailwind.svg" width="26" height="26" alt="" loading="lazy" /><span>Tailwind CSS</span></li><li><img src="assets/icons/bootstrap.svg" width="26" height="26" alt="" loading="lazy" /><span>Bootstrap</span></li><li><img src="assets/icons/angular.svg" width="26" height="26" alt="" loading="lazy" /><span>Angular</span></li><li><img src="assets/icons/vite.svg" width="26" height="26" alt="" loading="lazy" /><span>Vite</span></li></ul>
+        </li>
+        <li class="srow reveal">
+          <span class="srow-k">Back-end</span>
+          <ul class="chips"><li><img src="assets/icons/csharp-mark.svg" width="26" height="26" alt="" loading="lazy" /><span>C#</span></li><li><img class="chip-wide" src="assets/icons/dotnet-wordmark.svg" width="40" height="26" alt="" loading="lazy" /><span>.NET</span></li><li><img src="assets/icons/nodejs.svg" width="26" height="26" alt="" loading="lazy" /><span>Node.js</span></li></ul>
+        </li>
+        <li class="srow reveal">
+          <span class="srow-k">Tools</span>
+          <ul class="chips"><li><img src="assets/icons/git.svg" width="26" height="26" alt="" loading="lazy" /><span>Git</span></li><li><img src="assets/icons/github.svg" width="26" height="26" alt="" loading="lazy" /><span>GitHub</span></li><li><img src="assets/icons/vscode.svg" width="26" height="26" alt="" loading="lazy" /><span>VS Code</span></li><li><img src="assets/icons/figma.svg" width="26" height="26" alt="" loading="lazy" /><span>Figma</span></li><li><img src="assets/icons/docker.svg" width="26" height="26" alt="" loading="lazy" /><span>Docker</span></li><li><img src="assets/icons/arduino.svg" width="26" height="26" alt="" loading="lazy" /><span>Arduino</span></li><li><img src="assets/icons/processing.svg" width="26" height="26" alt="" loading="lazy" /><span>Processing</span></li></ul>
+        </li>
+        <li class="srow reveal">
+          <span class="srow-k">Soft skills</span>
+          <ul class="tags">
+          <li>Responsive web design</li><li>UI/UX design</li><li>Progressive web apps</li>
+          <li>Problem solving</li><li>Teamwork</li><li>Attention to detail</li>
+        </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-close" id="contact">
+    <div class="wrap">
+      <div class="close-head reveal">
+        <p class="kicker"><span>05</span> Contact</p>
+        <h2>Let's work <em>together</em></h2>
+        <p class="sec-sub">Have a project in mind, or want to talk about an opportunity? Reach me on any of these.</p>
+        <a class="pill" href="mailto:mohamed.haitham2077@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="crows">
+        <li><a class="crow reveal" href="mailto:mohamed.haitham2077@gmail.com">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="crow-k">Email</span>
+          <span class="crow-v">mohamed.haitham2077@gmail.com</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="crow reveal" href="https://github.com/MohamedHaytham2" target="_blank" rel="noopener">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2c-3.2.7-3.88-1.4-3.88-1.4-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.26 5.69.42.36.79 1.07.79 2.16v3.2c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          </span>
+          <span class="crow-k">GitHub</span>
+          <span class="crow-v">@MohamedHaytham2 — four of these are open source.</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="crow reveal" href="https://www.linkedin.com/in/mohamed-haytham-640337383" target="_blank" rel="noopener">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6.5 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.75V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21h-4V9Z"/></svg>
+          </span>
+          <span class="crow-k">LinkedIn</span>
+          <span class="crow-v">Mohamed Haytham — connect and let's talk.</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="crow reveal" href="https://www.instagram.com/mohamed.haitham_1/" target="_blank" rel="noopener">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"/><circle cx="12" cy="12" r="3.6"/><path d="M17.2 6.8h.01"/></svg>
+          </span>
+          <span class="crow-k">Instagram</span>
+          <span class="crow-v">@mohamed.haitham_1</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="crow reveal" href="https://www.facebook.com/mohamed.haitham1.7" target="_blank" rel="noopener">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>
+          </span>
+          <span class="crow-k">Facebook</span>
+          <span class="crow-v">mohamed.haitham1.7</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="crow reveal" href="https://www.tiktok.com/@medo.medo64" target="_blank" rel="noopener">
+          <span class="crow-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A5.4 5.4 0 0 1 15.3 2h-3.2v13.2a2.6 2.6 0 1 1-1.85-2.49V9.44a5.9 5.9 0 1 0 5.05 5.84V9.03a8.5 8.5 0 0 0 4.7 1.42V7.25a5.1 5.1 0 0 1-3.4-1.43Z"/></svg>
+          </span>
+          <span class="crow-k">TikTok</span>
+          <span class="crow-v">@medo.medo64</span>
+          <span class="crow-a" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-bar">
+    <span>© <span id="year">2026</span> Mohamed Haytham</span>
+    <span>HTML · CSS · JavaScript</span>
+    <span>Designed and built by Mohamed Haytham</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=12" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.wcard'));
+  var track = document.querySelector('.work-track');
+  var bar = document.querySelector('.work-progress i');
+  var counter = document.getElementById('wcount');
+
+  // videos only play while their card is on screen
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target, media = v.closest('.wcard-media');
+      if (e.isIntersecting) {
+        if (!v.src) v.src = v.getAttribute('data-src') || v.src;
+        var p = v.play();
+        if (p && p.then) p.then(function () { media.classList.add('is-playing'); }).catch(function () {});
+        else media.classList.add('is-playing');
+      } else {
+        v.pause();
+        media.classList.remove('is-playing');
+      }
+    });
+  }, { rootMargin: '0px 300px' });
+  document.querySelectorAll('.wcard video').forEach(function (v) { io.observe(v); });
+
+  var viewport = document.querySelector('.work-viewport');
+  var prev = document.getElementById('wprev');
+  var next = document.getElementById('wnext');
+
+  // cards rise in as they enter view: an observer, not a scrubbed timeline
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+  cards.forEach(function (card) {
+    if (reduce) { card.classList.add('in'); return; }
+    reveal.observe(card);
+  });
+
+  function cardStep() {
+    if (!cards.length) return 0;
+    if (cards[1]) return cards[1].offsetLeft - cards[0].offsetLeft;
+    return cards[0].offsetWidth;
+  }
+
+  var stage = document.querySelector('.work-stage');
+  var travel = 0;
+
+  function measure() {
+    travel = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+  }
+
+  function paint() {
+    if (!viewport) return;
+    if (bar) bar.style.width = (travel > 0 ? (viewport.scrollLeft / travel) * 100 : 0).toFixed(1) + '%';
+    var step = cardStep() || 1;
+    var atEnd = travel > 0 && viewport.scrollLeft >= travel - 4;
+    var idx = atEnd ? cards.length : Math.min(cards.length, Math.max(1, Math.round(viewport.scrollLeft / step) + 1));
+    if (counter) counter.textContent = String(idx).padStart(2, '0');
+    if (prev) prev.disabled = viewport.scrollLeft <= 4;
+    if (next) next.disabled = viewport.scrollLeft >= travel - 4;
+  }
+
+  // the strip only moves when he moves it: pointer drag with a little momentum
+  var dragging = false, dragStartX = 0, dragStartLeft = 0, lastX = 0, lastT = 0, velocity = 0, glide = 0;
+
+  function stopGlide() { if (glide) { window.cancelAnimationFrame(glide); glide = 0; } }
+
+  function momentum() {
+    velocity *= 0.94;
+    if (Math.abs(velocity) < 0.15) { glide = 0; return; }
+    var target = Math.max(0, Math.min(travel, viewport.scrollLeft + velocity));
+    viewport.scrollLeft = target;
+    paint();
+    glide = window.requestAnimationFrame(momentum);
+  }
+
+  if (viewport) {
+    viewport.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; stopGlide();
+      dragStartX = e.clientX; dragStartLeft = viewport.scrollLeft;
+      lastX = e.clientX; lastT = performance.now(); velocity = 0;
+      viewport.classList.add('dragging');
+      viewport.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    viewport.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - dragStartX;
+      viewport.scrollLeft = Math.max(0, Math.min(travel, dragStartLeft - dx));
+      var now = performance.now();
+      var dt = Math.max(1, now - lastT);
+      velocity = -(e.clientX - lastX) / dt * 14;
+      lastX = e.clientX; lastT = now;
+      paint();
+      e.preventDefault();
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('dragging');
+      try { viewport.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (Math.abs(velocity) > 0.4) glide = window.requestAnimationFrame(momentum);
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('scroll', function () { window.requestAnimationFrame(paint); }, { passive: true });
+  }
+
+  if (prev) prev.addEventListener('click', function () { viewport.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { viewport.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
+
+  measure();
+  paint();
+  window.addEventListener('resize', function () { measure(); paint(); }, { passive: true });
+  window.addEventListener('load', function () { measure(); paint(); }, { passive: true });
+})();
+</script>
+</body>
+</html>
