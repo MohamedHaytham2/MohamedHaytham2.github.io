@@ -52,9 +52,9 @@
   .work-viewport{position:relative;overflow:visible}
   .work-track{display:flex;gap:clamp(1.2rem,2.2vw,2.2rem);padding-inline:var(--pad);will-change:transform}
   .wcard{flex:0 0 auto;width:clamp(268px,33vw,452px)}
-  .wcard-media{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#161616;
+  .wcard-media{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111114;
     border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
-  .wcard-media img,.wcard-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .wcard-media img,.wcard-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .wcard-media img{transition:opacity .6s ease}
   .wcard-media video{opacity:0;transition:opacity .6s ease}
   .wcard-media.is-playing video{opacity:1}
